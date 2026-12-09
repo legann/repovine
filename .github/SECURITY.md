@@ -53,15 +53,18 @@ before sharing supporting material.
 
 ## Known audit findings
 
-`npm audit` reports one advisory in the development install through the optional
-embedding peer. It is allowlisted in `scripts/audit-gate.mjs`; `npm run
-audit:check` accepts that advisory and fails on any new one. The Delivery
-Protocol harness demo carries its own lockfile and runs the same gate in CI; its
-dependency tree currently audits clean.
+`npm audit` reports five moderate advisories in the development install, all reached through jest.
+`scripts/audit-gate.mjs` allowlists them: `npm run audit:check` accepts these five and fails on any
+new one. The Delivery Protocol harness demo has its own lockfile, runs the same gate in CI, and audits
+clean.
 
 | Advisory | Package (path) | Status |
 | --- | --- | --- |
-| [GHSA-f88m-g3jw-g9cj](https://github.com/advisories/GHSA-f88m-g3jw-g9cj) | `sharp` via `@huggingface/transformers` | libvips image-decode CVEs. `@huggingface/transformers` is an optional peer used for text embeddings; the image path is never invoked. The fix needs `sharp` >= 0.35; no transformers release adopts it. |
+| [GHSA-3g3m-2fjr-6pw4](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) | `glob` 10 via jest → `test-exclude` | Fixed in `glob` >= 13.0.7. `test-exclude` requires `glob` ^10. |
+| [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c) | `glob` 13 via jest | Fixed in `glob` >= 14.0.6. jest requires `glob` ^13. |
+| [GHSA-c6wh-w8c3-cv3g](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g) | `glob` 10 and 13 via jest | Fixed in `glob` >= 14.0.6. jest requires `glob` ^13, `test-exclude` requires ^10. |
+| [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) | `minimatch` 9 and 10 via jest → `glob`, `test-exclude` | Fixed in `minimatch` >= 11.0.1. `glob` and `test-exclude` require ^9 or ^10. |
+| [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4) | `minimatch` 9 and 10 via jest → `glob`, `test-exclude` | Fixed in `minimatch` >= 11.0.8. `glob` and `test-exclude` require ^9 or ^10. |
 
-`@huggingface/transformers` is an optional peer, so the `sharp` advisory is
-absent from the production tree and `npm audit --omit=dev` reports no findings.
+jest is a development dependency and ships in no published package. The production tree audits clean:
+`npm audit --omit=dev` reports no findings.

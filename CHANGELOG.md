@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Harness demo: pre-edit boundary advisory for task workers. Claude workers get an Agent SDK `PreToolUse` hook; local workers get a `boundary` field on edit-tool results.
 
+### Security
+
+- Pinned runtime dependencies moved past published advisories: `@modelcontextprotocol/sdk` 1.30.0 → 1.32.2, `zod` 4.4.3 → 4.6.7, `js-yaml` 4.3.0 → 4.3.3.
+
 ## [0.1.1] - 2026-08-03
 
 ### Fixed

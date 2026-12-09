@@ -2,9 +2,9 @@
 /**
  * Audit gate — passes allowlisted advisories, fails on any new one.
  *
- * `npm audit` flags an image-decoding advisory in the development install of the optional text-
- * embedding peer (see SECURITY.md section "Known audit findings"). This gate accepts that finding by GHSA
- * id and fails on anything else, so `npm audit` remains a live signal.
+ * `npm audit` flags glob and minimatch advisories in the development install, reached through jest
+ * (see SECURITY.md section "Known audit findings"). This gate accepts those findings by GHSA id and
+ * fails on anything else, so `npm audit` remains a live signal.
  *
  * Run: `npm run audit:check`. Exit 0 = only allowlisted advisories present; 1 = a new advisory;
  * 2 = the audit itself could not run.
@@ -13,8 +13,16 @@ import { runNpm } from './lib/spawn.cjs';
 
 // Keep in sync with SECURITY.md. Each entry is upstream-blocked and outside repovine's usage.
 const ALLOWLIST = {
-  'GHSA-f88m-g3jw-g9cj':
-    'sharp/libvips image CVEs. Dev-only via optional @huggingface/transformers (text embeddings); image path unused; no transformers release adopts sharp >=0.35.',
+  'GHSA-3g3m-2fjr-6pw4':
+    'glob AbortSignal cancellation bypass. Dev-only via jest; fix needs glob >=13.0.7, test-exclude pins glob ^10.',
+  'GHSA-qxr8-q827-836c':
+    'glob ignore patterns lack braceExpandMax. Dev-only via jest; fix needs glob >=14.0.6, jest pins glob ^13.',
+  'GHSA-c6wh-w8c3-cv3g':
+    'glob absolute ignore bypass with braces in root/cwd. Dev-only via jest; fix needs glob >=14.0.6, jest pins glob ^13 and test-exclude ^10.',
+  'GHSA-g3hv-75wg-m249':
+    'minimatch globparts amplification DoS. Dev-only via jest; fix needs minimatch >=11.0.1, glob and test-exclude pin minimatch ^9/^10.',
+  'GHSA-c859-jr93-m5j4':
+    'minimatch.escape() mismatch. Dev-only via jest; fix needs minimatch >=11.0.8, glob and test-exclude pin minimatch ^9/^10.',
 };
 
 const res = runNpm(['audit', '--json'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
