@@ -12,15 +12,21 @@ repovine is currently in preview. Security fixes are provided for the latest
 
 ## Reporting a vulnerability
 
-Please email suspected vulnerabilities to
-[oleg.kordn@gmail.com](mailto:oleg.kordn@gmail.com) with `[SECURITY] repovine` in
-the subject. Do not open a public issue, discussion, or pull request with
-vulnerability details or sensitive data.
+Report vulnerabilities through
+[GitHub private vulnerability reporting](https://github.com/legann/repovine/security/advisories/new)
+(**Security** → **Report a vulnerability**). The report opens a draft advisory visible only to the
+reporter and the maintainers. Without a GitHub account, email
+[oleg.kordn@gmail.com](mailto:oleg.kordn@gmail.com) with `[SECURITY] repovine` in the subject.
 
-Include the affected version, impact, reproduction steps, and any suggested
-mitigation. We will acknowledge the report within three business days, provide
-an initial assessment within seven calendar days, and send status updates at
-least every seven calendar days until the report is resolved or closed.
+Vulnerability details and sensitive data stay out of public issues, discussions, and pull requests.
+A report includes the affected version, impact, reproduction steps, and any suggested mitigation.
+
+| Stage | Timeline |
+| --- | --- |
+| Acknowledgement | Within three business days |
+| Initial assessment | Within seven calendar days |
+| Status updates | At least every seven calendar days until the report is resolved or closed |
+| Disclosure | Advisory published after the fixed release ships |
 
 ## Scope
 
