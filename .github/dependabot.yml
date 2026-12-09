@@ -1,3 +1,6 @@
+# Dependabot config: scheduled VERSION updates only.
+# Vulnerability and malware ALERTS are repository settings (Settings → Advanced Security →
+# Dependabot alerts / Dependabot malware alerts). This file does not enable or silence them.
 version: 2
 updates:
   # SHA-pinned actions still need bumping. Dependabot opens a reviewed PR that moves the
@@ -6,3 +9,24 @@ updates:
     directory: /
     schedule:
       interval: weekly
+
+  # Root lockfile covers the root package and the npm workspaces (plugin-sdk, plugins/*).
+  # Only production dependencies get version PRs: they ship in the published tarballs.
+  # Dev tooling still gets security alerts, without routine PRs. Monthly, grouped, capped.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    allow:
+      - dependency-type: production
+    ignore:
+      # First-party workspace packages, versioned in lockstep with the release.
+      - dependency-name: '@repovine/*'
+    groups:
+      production-minor-patch:
+        applies-to: version-updates
+        dependency-type: production
+        update-types:
+          - minor
+          - patch
