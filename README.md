@@ -156,7 +156,7 @@ Defaults work for most TypeScript repositories. Config reference: [docs/workspac
 
 ## Status
 
-Preview (0.1.0), usable today and open to contributions. The graph schema and `@repovine/plugin-sdk` still change.
+Preview (0.1.x), usable today and open to contributions. The graph schema and `@repovine/plugin-sdk` still change.
 
 ## Contribute
 
