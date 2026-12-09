@@ -105,6 +105,29 @@ describe('cli/ui formatters', () => {
     });
   });
 
+  it('splits a hyphenated plan from its reason in MCP preflight lines', () => {
+    withEnv({ FORCE_COLOR: '1' }, () => {
+      const styled = styleMcpPreflight('  Claude (.mcp.json): other MCP [a] → merge-keep (2 other servers)');
+      expect(styled).toContain(cli.accent('merge-keep'));
+      expect(styled).toContain(cli.dim('(2 other servers)'));
+      expect(styleMcpPreflight('  Codex (config.toml): already set up → skip-existing'))
+        .toContain(cli.accent('skip-existing'));
+    });
+  });
+
+  // A run of `-x` pairs ending in an unclosed `(` made the plan pattern backtrack exponentially,
+  // doubling with each added pair. At 26 pairs the backtracking pattern takes seconds; the linear one
+  // takes microseconds.
+  it('styles a non-matching plan tail in linear time', () => {
+    withEnv({ FORCE_COLOR: '1' }, () => {
+      const tail = `${'-a'.repeat(26)} (`;
+      const started = performance.now();
+      const styled = styleMcpPreflight(`  Cursor (mcp.json): state → ${tail}`);
+      expect(performance.now() - started).toBeLessThan(250);
+      expect(styled).toContain(cli.accent(tail));
+    });
+  });
+
   it('highlights slash commands in next-step lines', () => {
     withEnv({ FORCE_COLOR: '1' }, () => {
       const styled = styleNextStepLine('    2. type /repovine-refresh in Cursor Chat.');

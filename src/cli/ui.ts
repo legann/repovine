@@ -238,7 +238,7 @@ export function styleMcpPreflight(line: string): string {
 
   const state = rest.slice(0, arrowIdx).trimEnd();
   const afterArrow = rest.slice(arrowIdx + arrow.length).trim();
-  const reasonMatch = afterArrow.match(/^(\S+(?:-\S+)*)(?:\s+\((.+)\))?$/);
+  const reasonMatch = afterArrow.match(/^(\S+)(?:\s+\((.+)\))?$/);
 
   if (!reasonMatch) {
     return `${indent}${cli.bold(client)} (${cli.dim(file)}): ${state} ${arrow} ${cli.accent(afterArrow)}`;
