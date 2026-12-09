@@ -65,7 +65,7 @@
     "api:report:check": "npm run build:sdk && node scripts/generate-plugin-api-report.mjs --check"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.30.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@repovine/plugin-default-preset": "0.1.0",
     "@repovine/plugin-iac-docker-compose": "0.1.0",
     "@repovine/plugin-iac-dockerfile": "0.1.0",
@@ -80,7 +80,7 @@
     "js-yaml": "4.3.0",
     "ts-morph": "28.0.0",
     "typescript": "6.0.3",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "peerDependencies": {
     "@huggingface/transformers": "^3.8.1 || ^4.0.0"
