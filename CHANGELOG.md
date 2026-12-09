@@ -3,11 +3,15 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.1.2] - 2026-12-10
 
 ### Added
 
 - Harness demo: pre-edit boundary advisory for task workers. Claude workers get an Agent SDK `PreToolUse` hook; local workers get a `boundary` field on edit-tool results.
+
+### Fixed
+
+- `repovine setup` MCP config plan: the plan-line pattern matches in linear time. The previous pattern backtracked exponentially on a long hyphenated reason (CodeQL `js/redos`).
 
 ### Security
 
