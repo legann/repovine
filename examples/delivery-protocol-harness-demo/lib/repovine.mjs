@@ -1,4 +1,5 @@
-// Thin wrapper around the built `repovine delivery <cmd>` and `repovine agents <cmd>` CLIs.
+// Thin wrapper around the built `repovine delivery <cmd>` and `repovine agents <cmd>` CLIs,
+// plus the client hook dispatcher shipped beside them.
 //
 // This is the ONLY contact surface with repovine: file-in / JSON-out, exactly
 // the way test/integration/delivery-protocol-cli-blackbox.test.ts drives it via
@@ -9,8 +10,10 @@
 //   - discovery  (descriptor / manifests / run-brief), or
 //   - validation (validate-assignment / validate-result / compliance).
 // General agent utilities (roles / orient / session-quality) live under `agents`.
+// The dispatcher answers the pre-edit `boundary-notice` for worker edit tools.
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
 import path from 'node:path';
 import { findUp } from './find-up.mjs';
 
@@ -28,6 +31,12 @@ export const REPOVINE_CLI =
   process.env.REPOVINE_CLI ||
   (repovineRoot && path.join(repovineRoot, CLI_REL)) ||
   path.resolve(HERE, '..', '..', '..', CLI_REL);
+
+// The package build copies the client hook dispatcher to dist/cli/dispatcher/, so it
+// resolves from the CLI path (dist/mcp/index.js) however that path was found.
+export const REPOVINE_DISPATCHER = path.resolve(
+  path.dirname(REPOVINE_CLI), '..', 'cli', 'dispatcher', 'repovine-client-dispatcher.mjs',
+);
 
 /**
  * Pure command construction for a repovine CLI child: `cwd` and `REPOVINE_ROOT`
@@ -198,4 +207,37 @@ export function sessionQuality(sessionId, { repoRoot, phase, mode, events } = {}
     ...(events ? ['--events'] : []),
   ];
   return agents(['session-quality', sessionId, ...flags], { repoRoot });
+}
+
+// ── Pre-edit boundary advisory ─────────────────────────────────────────────
+/**
+ * Boundary advisory for one edit payload: a Claude Code PreToolUse hook input, or any
+ * object carrying `tool_input.file_path` / `tool_input.files`. Runs the dispatcher's
+ * `boundary-notice` action against `repoRoot` and returns the advisory text, or '' when
+ * no edited file carries a scope:"boundary" risk. The index is
+ * `.repovine/boundary-index.json`, written by every graph build (MCP or `repovine build`).
+ */
+export function boundaryNotice(repoRoot, payload) {
+  // The dispatcher walks up to the nearest `.repovine`. Before the sandbox's first build
+  // that is an ancestor's (host mode keeps the sandbox inside this checkout), so a
+  // missing sandbox index answers here.
+  if (!fs.existsSync(path.join(repoRoot, '.repovine', 'boundary-index.json'))) return '';
+  // The dispatcher reads its root from CURSOR_WORKSPACE_ROOT ahead of CLAUDE_PROJECT_DIR.
+  // A harness started from an editor terminal inherits either one: CLAUDE_PROJECT_DIR is
+  // set to repoRoot and CURSOR_WORKSPACE_ROOT is dropped.
+  const env = { ...process.env, CLAUDE_PROJECT_DIR: repoRoot };
+  delete env.CURSOR_WORKSPACE_ROOT;
+  const res = spawnSync(process.execPath, [REPOVINE_DISPATCHER, 'boundary-notice', 'claude'], {
+    cwd: repoRoot,
+    env,
+    input: JSON.stringify(payload ?? {}),
+    encoding: 'utf-8',
+    timeout: 10_000,
+  });
+  try {
+    const text = JSON.parse(res.stdout).hookSpecificOutput?.additionalContext;
+    return typeof text === 'string' ? text : '';
+  } catch {
+    return '';
+  }
 }

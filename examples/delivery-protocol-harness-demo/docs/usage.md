@@ -725,6 +725,10 @@ restart the running profile, e.g.
   [`lib/repovine.mjs`](../lib/repovine.mjs).
 - Worker adapters open repovine MCP inside the provider runtime, scoped to the
   sandbox.
+- Worker adapters deliver the pre-edit boundary advisory: a Claude SDK
+  `PreToolUse` hook (absent when the workspace's `.claude` settings already
+  register it), a `boundary` field on local `write_file` / `apply_patch`
+  results. Advisory only; the edit proceeds.
 - Missing credentials become a validated `blocked` result instead of silent spend.
 - A rejected, non-blocked run with actionable compliance notes is retried once
   (`HARNESS_MAX_RETRIES`, default 1; set `0` to disable).
@@ -750,7 +754,7 @@ Full design rationale: [`langgraph-orchestrator-design.md`](langgraph-orchestrat
 | `scripts/attach-launcher.mjs` | Attach host launcher (`npm run attach`): fail-closed preflight, launch state layout + disposable baseline repo, compose invocation |
 | `lib/graph/` | LangGraph state, nodes, workflow, planner, multi-agent sub-agents |
 | `lib/assignment.mjs` | Goal → `AgentAssignment` (Delivery Protocol v1) |
-| `lib/repovine.mjs` | Single repovine CLI wrapper (delivery: descriptor, validate-*, compliance, run-brief; agents: roles/orient; `repovine build` / `refreshGraph`) |
+| `lib/repovine.mjs` | Single repovine CLI wrapper (delivery: descriptor, validate-*, compliance, run-brief; agents: roles/orient; `repovine build` / `refreshGraph`; `boundaryNotice` via the client hook dispatcher) |
 | `lib/runtime-check.mjs` | Orchestrator dependency install + build/test (`runtime_check`) in the product sandbox |
 | `lib/agents/` | Demo role prose briefs (source of truth — edit to customize sub-agents) |
 | `lib/agents.mjs` | Role loader (`loadRolePrompt`, `resolveRole`, `AGENTS` mode) |

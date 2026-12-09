@@ -31,6 +31,7 @@ import path from 'node:path';
 import { resolveAuth, authBlockedReason } from './auth.mjs';
 import { blockedResult, normalizeResult, extractResultObject, preserveOptionalArtifacts, toContractStrings } from '../claude-agent.mjs';
 import { REPOVINE_WORKER_MCP_TOOLS, buildRepovineMcpStdio } from './mcp.mjs';
+import { boundaryPushAvailable, localBoundaryNotice } from './boundary.mjs';
 import { resolveLocalRole } from '../model-role.mjs';
 import {
   localApiKey,
@@ -451,6 +452,16 @@ function execRunShell(root, args) {
 
 const jstr = (obj) => JSON.stringify(obj);
 
+/**
+ * Boundary push for the local loop (lib/workers/boundary.mjs). The edit runs inside the
+ * tool call, so the advisory for the touched files rides on its result as `boundary`.
+ * The tool schemas stay fixed; the field appears only for a file with a scope:"boundary" risk.
+ */
+function withBoundaryNotice(result, files, ctx) {
+  const notice = ctx.boundaryPush ? localBoundaryNotice(ctx.root, files) : '';
+  return notice ? { ...result, boundary: notice } : result;
+}
+
 /** Read MCP tools/call result content (repovine returns JSON text in content[0].text). */
 export function mcpResultToContent(res) {
   const parts = Array.isArray(res?.content) ? res.content : [];
@@ -492,19 +503,19 @@ function recordMcpObservation(real, args, res, ctx) {
 }
 
 /** Run one tool call; returns the string to feed back as the tool result. Tracks observed state. */
-async function dispatchTool(name, args, ctx) {
+export async function dispatchTool(name, args, ctx) {
   const a = args && typeof args === 'object' ? args : {};
   try {
     if (name === 'read_file') return jstr(execReadFile(ctx.root, a));
     if (name === 'write_file') {
       const r = execWriteFile(ctx.root, a);
       if (r.ok) ctx.filesChanged.add(r.path);
-      return jstr(r);
+      return jstr(withBoundaryNotice(r, r.ok ? [r.path] : [], ctx));
     }
     if (name === 'apply_patch') {
       const r = execApplyPatch(ctx.root, a);
       if (r.ok) (r.files_changed || []).forEach((f) => ctx.filesChanged.add(f));
-      return jstr(r);
+      return jstr(withBoundaryNotice(r, r.ok ? r.files_changed || [] : [], ctx));
     }
     if (name === 'run_shell') return jstr(execRunShell(ctx.root, a));
     if (name.startsWith(MCP_PREFIX)) {
@@ -876,6 +887,7 @@ export async function runAgent(task, assignment, repoRoot, opts = {}) {
     root,
     mcp: mcpUp ? mcp : null,
     mcpAllow,
+    boundaryPush: boundaryPushAvailable(),
     filesChanged: new Set(),
     annotations: new Set(),
     nodes: new Set(),

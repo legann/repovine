@@ -3,6 +3,12 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Harness demo: pre-edit boundary advisory for task workers. Claude workers get an Agent SDK `PreToolUse` hook; local workers get a `boundary` field on edit-tool results.
+
 ## [0.1.1] - 2026-08-03
 
 ### Fixed

@@ -125,6 +125,19 @@ Each provider adapter launches repovine as stdio MCP with `REPOVINE_ROOT=repoRoo
 
 Orchestrator **does not** call MCP for graph navigation — only the worker does during execution.
 
+### Pre-edit boundary push (inside `run_sub_agent` only)
+
+Each worker delivers the `scope:"boundary"` advisory when the agent edits a boundary file ([`lib/workers/boundary.mjs`](../lib/workers/boundary.mjs)).
+
+| Provider | Workspace | Carrier |
+|---|---|---|
+| `claude` | `.claude` settings register `boundary-notice` (attach, after `repovine setup claude`) | the workspace's own hook; the Agent SDK loads project settings |
+| `claude` | no such registration (sandbox) | harness `PreToolUse` hook on `Edit` / `Write` / `NotebookEdit` → `additionalContext` |
+| `local` | any | `boundary` field on `write_file` / `apply_patch` results |
+
+Harness carriers run the shipped dispatcher (`dist/cli/dispatcher/repovine-client-dispatcher.mjs boundary-notice`) through [`lib/repovine.mjs`](../lib/repovine.mjs) against the workspace's `.repovine/boundary-index.json`.
+The advisory never blocks the edit. A missing dispatcher is logged once per sub-agent and turns the harness carrier off.
+
 ### Observable cycle (what we prove)
 
 ```text
@@ -619,7 +632,7 @@ delivery-protocol-harness-demo/
     init-workspace.sh   ← one-shot bind-mount chown (workspace-init sidecar)
     egress-gw/          ← egress allow-list gateway + anthropic origin proxy (credential custody, WS-A) + Telegram recipient pinning (WS-B); proxy in egress-gw/proxy.mjs
   lib/
-    repovine.mjs        ← CLI wrapper (agents validate-*/compliance/run-brief + repovine build)
+    repovine.mjs        ← CLI wrapper (delivery validate-*/compliance/run-brief + repovine build) + boundary-notice dispatcher
     env-file.mjs        ← minimal KEY=value loader for home env files
     assignment.mjs      ← task → AgentAssignment
     target-repo.mjs     ← sandbox + attach lifecycle: ensureTarget (seed) / resetTarget (clean/baseline)
@@ -633,6 +646,7 @@ delivery-protocol-harness-demo/
       index.mjs         ← getWorker(LLM_PROVIDER)
       prompt.mjs        ← shared implementer brief for prompt-string workers
       mcp.mjs           ← shared repovine MCP wiring (stdio/config + tool-id sets)
+      boundary.mjs      ← pre-edit boundary push (SDK PreToolUse hook + local edit-tool results)
       claude.mjs        ← re-exports claude-agent.mjs
       claude-config.mjs ← shared Claude timeout/sandbox helpers
       local.mjs         ← OpenAI-compatible loop (LOCAL_BASE_URL + LOCAL_MODEL)

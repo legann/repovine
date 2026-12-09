@@ -20,6 +20,7 @@ import path from 'node:path';
 import { resolveAuth, authBlockedReason } from './workers/auth.mjs';
 import { policyForAssignment, attachmentsBrief, resolveHarnessBrief } from './workers/prompt.mjs';
 import { REPOVINE_WORKER_MCP_TOOLS, buildRepovineMcpStdio } from './workers/mcp.mjs';
+import { claudeBoundaryHooks } from './workers/boundary.mjs';
 import { claudeSandbox, claudeTimeoutMs } from './workers/claude-config.mjs';
 import { resolveClaudeRole } from './model-role.mjs';
 import { claudeUsage } from './workers/usage.mjs';
@@ -274,6 +275,7 @@ export async function runAgent(task, assignment, repoRoot, opts = {}) {
   const modelRole = opts.modelRole || 'implementer';
   const claudeModel = resolveClaudeRole(modelRole);
   const sandbox = claudeSandbox({ autoAllowBashIfSandboxed: true });
+  const hooks = claudeBoundaryHooks(repoRoot);
 
   const response = query({
     prompt: userPrompt(task, assignment, Boolean(opts.resume)),
@@ -305,6 +307,9 @@ export async function runAgent(task, assignment, repoRoot, opts = {}) {
       // Autonomous: edit + run tools without interactive approval (target repo is a throwaway).
       permissionMode: 'bypassPermissions',
       ...(sandbox ? { sandbox } : {}),
+      // Pre-edit boundary push (lib/workers/boundary.mjs): the PreToolUse hook `repovine
+      // setup claude` registers, unless the workspace's own `.claude` settings already run it.
+      ...(hooks ? { hooks } : {}),
       // repovine graph, scoped to the target repo, exposed as mcp__repovine__*.
       // Built via the shared helper (lib/workers/mcp.mjs) so the MCP env policy lives
       // in one place; it pins REPOVINE_CONTEXT_SESSION_ID so every tool call is
