@@ -7,11 +7,13 @@ import { renderPluginRepo } from '../../src/cli/plugin-render.js';
 /**
  * Law: an instruction file a bundle ships names only files that bundle ships.
  *
- * `CLAUDE.md` opens with `@AGENTS.md`, which is an import, not a mention: the client loads the named
- * file and the instructions it carries. A bundle that wrote one of the two shipped a pointer into
- * nothing, and the failure is silent on both ends — the client reports no error and the agent simply
- * never sees the workflow rules. Nothing else measures it: the render test counts files, and no
- * count can tell whether the ones present name the ones absent.
+ * A line `@AGENTS.md` is an import, not a mention: the client loads the named file and the
+ * instructions it carries. An import of a file the bundle does not ship fails silently on both ends:
+ * the client reports no error and the agent never sees the rules. The render test counts files, and
+ * no count tells whether the ones present name the ones absent.
+ *
+ * The list holds the instruction files a client reads from a plugin root. Codex reads `AGENTS.md`.
+ * Claude Code reads no instruction file from a plugin root, so the Claude bundle ships none.
  *
  * The reference syntax is the clients' own: a line whose first non-space character is `@` followed by
  * a path. Only same-directory references are asked about — a reference reaching out of the bundle is
@@ -29,8 +31,6 @@ function resolveEngineRoot(): string {
 
 /** Files a client reads as instructions, in the bundles that carry them. */
 const INSTRUCTION_FILES: ReadonlyArray<{ bundle: string; file: string }> = [
-  { bundle: 'claude', file: 'CLAUDE.md' },
-  { bundle: 'claude', file: 'AGENTS.md' },
   { bundle: 'codex', file: 'AGENTS.md' },
 ];
 
@@ -52,7 +52,6 @@ describe('core-laws a plugin bundle resolves the instruction files it names', ()
 
     const pluginsDir = path.join(outRoot, 'repovine-plugins');
     const dangling: string[] = [];
-    let importsSeen = 0;
     for (const { bundle, file } of INSTRUCTION_FILES) {
       const abs = path.join(pluginsDir, bundle, file);
       // The file itself first: a bundle that stopped writing it would otherwise have no imports to
@@ -66,7 +65,6 @@ describe('core-laws a plugin bundle resolves the instruction files it names', ()
         if (!match) continue;
         const target = match[1];
         if (target.startsWith('/') || target.startsWith('..')) continue;
-        importsSeen++;
         if (!fs.existsSync(path.join(pluginsDir, bundle, target))) {
           dangling.push(`${bundle}/${file} imports ${target}, which the bundle does not ship`);
         }
@@ -74,7 +72,12 @@ describe('core-laws a plugin bundle resolves the instruction files it names', ()
     }
 
     expect(dangling).toEqual([]);
-    // A guard on the guard: the regex matching nothing would make the loop above vacuous.
-    expect(importsSeen).toBeGreaterThan(0);
+  });
+
+  it('recognizes the import syntax the loop above scans for', () => {
+    // A guard on the guard: the regex matching nothing would make the scan vacuous.
+    expect(IMPORT_LINE.exec('@AGENTS.md')?.[1]).toBe('AGENTS.md');
+    expect(IMPORT_LINE.exec('  @docs/rules.md  ')?.[1]).toBe('docs/rules.md');
+    expect(IMPORT_LINE.exec('See @AGENTS.md for details')).toBeNull();
   });
 });

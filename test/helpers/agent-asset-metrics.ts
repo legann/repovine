@@ -43,13 +43,13 @@ const MANAGED_AGENT_BASENAMES = new Set([
   'repovine-architecture-auditor.md',
   'repovine-code-reviewer.md',
   'sample.project-subagent.md',
-  '_TEMPLATE.project-subagent.md',
+  '_TEMPLATE.project-subagent.md.tmpl',
   'repovine-annotation-writer.toml',
   'repovine-repo-explorer.toml',
   'repovine-architecture-auditor.toml',
   'repovine-code-reviewer.toml',
   'sample.project-subagent.toml',
-  '_TEMPLATE.project-subagent.toml',
+  '_TEMPLATE.project-subagent.toml.tmpl',
 ]);
 
 const CURSOR_ALWAYS_ON_RULES = new Set([

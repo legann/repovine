@@ -576,7 +576,7 @@ async function runStdio(
   processState: McpProcessState,
 ): Promise<McpServer> {
   const mcpServer = new McpServer(
-    { name: 'repovine', version: '0.1.0', title: 'repovine' },
+    { name: 'repovine', version: readPackageVersion(), title: 'repovine' },
     { instructions: REPOVINE_MCP_INSTRUCTIONS },
   );
 

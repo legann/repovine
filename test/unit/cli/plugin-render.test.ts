@@ -75,13 +75,18 @@ describe('renderPluginRepo', () => {
     ) as { mcpServers: Record<string, { type?: string }> };
     expect(claudeMcp.mcpServers.repovine.type).toBeUndefined();
 
-    const claudeHooks = JSON.parse(
+    // Claude Code reads the plugin event map from the `hooks` key of hooks/hooks.json.
+    const claudeHooksFile = JSON.parse(
       fs.readFileSync(path.join(outRoot, 'repovine-plugins', 'claude', 'hooks', 'hooks.json'), 'utf-8'),
     ) as {
-      PreToolUse: Array<{ hooks: Array<{ command: string; args?: string[] }> }>;
-      PostToolUse: Array<{ hooks: Array<{ command: string; args?: string[] }> }>;
-      SessionStart: Array<{ hooks: Array<{ command: string; args?: string[] }> }>;
+      hooks: {
+        PreToolUse: Array<{ hooks: Array<{ command: string; args?: string[] }> }>;
+        PostToolUse: Array<{ hooks: Array<{ command: string; args?: string[] }> }>;
+        SessionStart: Array<{ hooks: Array<{ command: string; args?: string[] }> }>;
+      };
     };
+    expect(Object.keys(claudeHooksFile)).toEqual(['hooks']);
+    const claudeHooks = claudeHooksFile.hooks;
     // Exec form: node + plugin-root dispatcher args; no project-scoped remnants.
     expect(claudeHooks.PreToolUse[0]?.hooks[0]?.command).toBe('node');
     expect(claudeHooks.PreToolUse[0]?.hooks[0]?.args).toEqual(
@@ -95,6 +100,19 @@ describe('renderPluginRepo', () => {
     );
     expect(JSON.stringify(claudeHooks)).not.toContain('$CLAUDE_PROJECT_DIR');
     expect(fs.existsSync(path.join(outRoot, 'repovine-plugins', 'claude', '.claude', 'settings.json'))).toBe(false);
+    // Claude Code loads neither file from a plugin root.
+    expect(fs.existsSync(path.join(outRoot, 'repovine-plugins', 'claude', 'CLAUDE.md'))).toBe(false);
+    expect(fs.existsSync(path.join(outRoot, 'repovine-plugins', 'claude', 'AGENTS.md'))).toBe(false);
+
+    // Every file in a bundle agents dir loads as an agent; the copy scaffold stays out of bundles.
+    const agentDirs = [
+      path.join(outRoot, 'repovine-plugins', 'cursor', '.cursor', 'agents'),
+      path.join(outRoot, 'repovine-plugins', 'claude', 'agents'),
+      path.join(outRoot, 'repovine-plugins', 'codex', '.codex', 'agents'),
+    ];
+    for (const dir of agentDirs) {
+      expect(fs.readdirSync(dir).filter((file) => file.startsWith('_TEMPLATE'))).toEqual([]);
+    }
 
     // Each bundle ships exactly one hook file: the dispatcher.
     expect(fs.readdirSync(path.join(outRoot, 'repovine-plugins', 'cursor', '.cursor', 'hooks')))

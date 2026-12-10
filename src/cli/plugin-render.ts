@@ -22,16 +22,12 @@ import {
   CURSOR_SHARED_SKILLS,
   PROJECT_SAMPLE_SUBAGENT_MD,
   PROJECT_SUBAGENT_SAMPLE_FILENAME,
-  PROJECT_SUBAGENT_TEMPLATE_FILENAME,
   PROJECT_SUBAGENT_SAMPLE_FILENAME_CODEX,
-  PROJECT_SUBAGENT_TEMPLATE_FILENAME_CODEX,
-  PROJECT_SUBAGENT_TEMPLATE_MD,
   renderClaudeFrontmatter,
   renderCursorAgentFrontmatter,
   renderCursorBody,
   renderCodexAgentToml,
   renderProjectSampleSubagentToml,
-  renderProjectSubagentTemplateToml,
   renderSkillMarkdown,
   type OnboardingAsset,
 } from './onboarding-assets.js';
@@ -39,7 +35,6 @@ import {
   buildClaudeHooksSettings,
   CLAUDE_MCP_JSON,
   AGENTS_MD,
-  CLAUDE_MD,
   CODEX_CONFIG_TOML,
   CURSOR_HOOKS_SETTINGS,
   CURSOR_MCP_JSON,
@@ -398,11 +393,6 @@ function renderCursorBundle(
     PROJECT_SAMPLE_SUBAGENT_MD,
     written,
   );
-  writeUtf8(
-    path.join(bundleRoot, '.cursor', 'agents', PROJECT_SUBAGENT_TEMPLATE_FILENAME),
-    PROJECT_SUBAGENT_TEMPLATE_MD,
-    written,
-  );
   writeUtf8(path.join(bundleRoot, 'INSTALL.md'), cursorInstallMd(version), written);
 }
 
@@ -415,12 +405,12 @@ function renderClaudeBundle(bundleRoot: string, outRoot: string, version: string
     written,
   );
   writeUtf8(path.join(bundleRoot, '.mcp.json'), pinMcpJson(CLAUDE_MCP_JSON, version), written);
-  writeJson(path.join(bundleRoot, 'hooks', 'hooks.json'), buildClaudeHooksSettings('plugin'), written);
+  // Claude Code reads plugin hooks from the `hooks` key of hooks/hooks.json, the key project
+  // settings use for the same event map.
+  writeJson(path.join(bundleRoot, 'hooks', 'hooks.json'), { hooks: buildClaudeHooksSettings('plugin') }, written);
   writeUtf8(path.join(bundleRoot, 'hooks', CLIENT_DISPATCHER_FILENAME), readClientDispatcherSource(), written);
-  // Both files, because the first line of `CLAUDE.md` is `@AGENTS.md`: a bundle that shipped one of
-  // them points the client at a file that is not there, and the instructions it names never load.
-  writeUtf8(path.join(bundleRoot, 'CLAUDE.md'), CLAUDE_MD, written);
-  writeUtf8(path.join(bundleRoot, 'AGENTS.md'), AGENTS_MD, written);
+  // No CLAUDE.md or AGENTS.md: Claude Code does not load either from a plugin root. The bundle's
+  // always-on surface is the SessionStart hint; the workflows ship as skills.
 
   writeRenderedAssets(bundleRoot, AGENTS, CLIENT_ASSET_TARGETS.claudePluginAgents, written);
   writeRenderedAssets(
@@ -433,11 +423,6 @@ function renderClaudeBundle(bundleRoot: string, outRoot: string, version: string
   writeUtf8(
     path.join(bundleRoot, 'agents', PROJECT_SUBAGENT_SAMPLE_FILENAME),
     PROJECT_SAMPLE_SUBAGENT_MD,
-    written,
-  );
-  writeUtf8(
-    path.join(bundleRoot, 'agents', PROJECT_SUBAGENT_TEMPLATE_FILENAME),
-    PROJECT_SUBAGENT_TEMPLATE_MD,
     written,
   );
   writeUtf8(path.join(bundleRoot, 'INSTALL.md'), claudeInstallMd(version), written);
@@ -473,11 +458,6 @@ function renderCodexBundle(bundleRoot: string, outRoot: string, version: string,
   writeUtf8(
     path.join(bundleRoot, '.codex', 'agents', PROJECT_SUBAGENT_SAMPLE_FILENAME_CODEX),
     renderProjectSampleSubagentToml(),
-    written,
-  );
-  writeUtf8(
-    path.join(bundleRoot, '.codex', 'agents', PROJECT_SUBAGENT_TEMPLATE_FILENAME_CODEX),
-    renderProjectSubagentTemplateToml(),
     written,
   );
   writeUtf8(path.join(bundleRoot, 'INSTALL.md'), codexInstallMd(version), written);

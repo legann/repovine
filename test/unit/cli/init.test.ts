@@ -564,7 +564,7 @@ describe('initCodex', () => {
     initCodex(tmpDir, { forceBootstrap: false, replaceMcp: false });
 
     const samplePath = path.join(tmpDir, '.codex', 'agents', 'sample.project-subagent.toml');
-    const templatePath = path.join(tmpDir, '.codex', 'agents', '_TEMPLATE.project-subagent.toml');
+    const templatePath = path.join(tmpDir, '.codex', 'agents', '_TEMPLATE.project-subagent.toml.tmpl');
     expect(fs.existsSync(samplePath)).toBe(true);
     expect(fs.existsSync(templatePath)).toBe(true);
 
@@ -788,7 +788,7 @@ describe('initClaude — onboarding distribution', () => {
     initClaude(tmpDir, { forceBootstrap: false, replaceMcp: false });
 
     const samplePath = path.join(tmpDir, '.claude', 'agents', 'sample.project-subagent.md');
-    const templatePath = path.join(tmpDir, '.claude', 'agents', '_TEMPLATE.project-subagent.md');
+    const templatePath = path.join(tmpDir, '.claude', 'agents', '_TEMPLATE.project-subagent.md.tmpl');
     expect(fs.existsSync(samplePath)).toBe(true);
     expect(fs.existsSync(templatePath)).toBe(true);
     expect(fs.readFileSync(samplePath, 'utf-8')).toContain('name: project-subagent-sample');
@@ -881,7 +881,7 @@ describe('initCursor — onboarding distribution', () => {
     initCursor(tmpDir, { forceBootstrap: false, replaceMcp: false });
 
     const samplePath = path.join(tmpDir, '.cursor', 'agents', 'sample.project-subagent.md');
-    const templatePath = path.join(tmpDir, '.cursor', 'agents', '_TEMPLATE.project-subagent.md');
+    const templatePath = path.join(tmpDir, '.cursor', 'agents', '_TEMPLATE.project-subagent.md.tmpl');
     expect(fs.existsSync(samplePath)).toBe(true);
     expect(fs.existsSync(templatePath)).toBe(true);
     expect(fs.existsSync(path.join(tmpDir, 'DESIGN.md'))).toBe(false);

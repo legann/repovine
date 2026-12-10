@@ -118,6 +118,48 @@ describe('validate-client-plugins', () => {
     expect(result.output).toContain('.cursor/mcp.json');
   });
 
+  it('fails when the Claude hooks file is a bare event map', () => {
+    const outRoot = render();
+    const hooksPath = path.join(outRoot, 'repovine-plugins', 'claude', 'hooks', 'hooks.json');
+    const file = JSON.parse(fs.readFileSync(hooksPath, 'utf-8')) as { hooks: Record<string, unknown> };
+    fs.writeFileSync(hooksPath, JSON.stringify(file.hooks, null, 2), 'utf-8');
+
+    const result = validate(outRoot);
+
+    expect(result.code).toBe(1);
+    expect(result.output).toContain('under a "hooks" object');
+  });
+
+  it('fails when a bundle agents dir holds a placeholder-named agent', () => {
+    const outRoot = render();
+    fs.writeFileSync(
+      path.join(outRoot, 'repovine-plugins', 'claude', 'agents', '_TEMPLATE.project-subagent.md'),
+      '---\nname: {{agent-name}}\ndescription: {{One-line role summary}}\n---\n\nBody\n',
+      'utf-8',
+    );
+    fs.writeFileSync(
+      path.join(outRoot, 'repovine-plugins', 'codex', '.codex', 'agents', '_TEMPLATE.project-subagent.toml'),
+      'name = "{{agent-name}}"\n',
+      'utf-8',
+    );
+
+    const result = validate(outRoot);
+
+    expect(result.code).toBe(1);
+    expect(result.output).toContain('claude/agents/_TEMPLATE.project-subagent.md must declare a slug agent name');
+    expect(result.output).toContain('codex/.codex/agents/_TEMPLATE.project-subagent.toml must declare a slug agent name');
+  });
+
+  it('fails when the Claude bundle ships CLAUDE.md', () => {
+    const outRoot = render();
+    fs.writeFileSync(path.join(outRoot, 'repovine-plugins', 'claude', 'CLAUDE.md'), '@AGENTS.md\n', 'utf-8');
+
+    const result = validate(outRoot);
+
+    expect(result.code).toBe(1);
+    expect(result.output).toContain('ships CLAUDE.md');
+  });
+
   it('fails when the Claude manifest points hooks at the auto-loaded default file', () => {
     const outRoot = render();
     const manifestPath = path.join(outRoot, 'repovine-plugins', 'claude', '.claude-plugin', 'plugin.json');

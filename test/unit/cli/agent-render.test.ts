@@ -45,7 +45,7 @@ describe('renderAgentAssets', () => {
     expect(written).toContain(path.join('.claude', 'agents', 'repovine-repo-explorer.md'));
     expect(written).toContain(path.join('.claude', 'agents', 'repovine-architecture-auditor.md'));
     expect(written).toContain(path.join('.claude', 'agents', 'repovine-code-reviewer.md'));
-    expect(written).toContain(path.join('.claude', 'agents', '_TEMPLATE.project-subagent.md'));
+    expect(written).toContain(path.join('.claude', 'agents', '_TEMPLATE.project-subagent.md.tmpl'));
     for (const p of written) {
       expect(fs.existsSync(path.join(repoRoot, p))).toBe(true);
     }
@@ -164,7 +164,7 @@ describe('renderAgentAssets', () => {
         path.join('.cursor', 'agents', 'repovine-architecture-auditor.md'),
         path.join('.cursor', 'agents', 'repovine-code-reviewer.md'),
         path.join('.cursor', 'agents', 'sample.project-subagent.md'),
-        path.join('.cursor', 'agents', '_TEMPLATE.project-subagent.md'),
+        path.join('.cursor', 'agents', '_TEMPLATE.project-subagent.md.tmpl'),
       ].sort(),
     );
 

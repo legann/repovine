@@ -147,6 +147,7 @@ function mcpHandshake(binPath, cwd) {
     });
     let stdout = '';
     let stderr = '';
+    let serverInfo;
     let tools;
     let eofTimedOut = false;
     let eofTimer;
@@ -160,6 +161,7 @@ function mcpHandshake(binPath, cwd) {
       for (const line of stdout.split('\n')) {
         let message;
         try { message = JSON.parse(line); } catch { continue; }
+        if (message.id === 1 && serverInfo === undefined) serverInfo = message.result?.serverInfo ?? null;
         if (message.id === 2 && tools === undefined) {
           clearTimeout(timer);
           tools = message.result?.tools ?? [];
@@ -178,7 +180,7 @@ function mcpHandshake(binPath, cwd) {
     child.on('close', (code) => {
       clearTimeout(timer);
       clearTimeout(eofTimer);
-      if (tools !== undefined) resolve({ tools, stderr, stdout, eofExit: !eofTimedOut && code === 0 });
+      if (tools !== undefined) resolve({ serverInfo, tools, stderr, stdout, eofExit: !eofTimedOut && code === 0 });
       else reject(new Error(`MCP server exited with ${code} before tools/list. stderr: ${stderr.slice(0, 500)}`));
     });
 
@@ -309,7 +311,11 @@ try {
     'npm exec -- repovine --help resolves the installed bin',
   );
 
-  const { tools, stderr, stdout: mcpStdout, eofExit } = await mcpHandshake(bin, consumer);
+  const { serverInfo, tools, stderr, stdout: mcpStdout, eofExit } = await mcpHandshake(bin, consumer);
+  check(
+    serverInfo?.version === pkg.version,
+    `MCP initialize reports serverInfo.version ${pkg.version} (got: ${serverInfo?.version})`,
+  );
   check(tools.length >= MIN_TOOLS, `MCP handshake lists ${MIN_TOOLS}+ tools (got ${tools.length})`);
   const crashed = /ERR_MODULE_NOT_FOUND|Cannot find package/.test(stderr);
   check(!crashed, 'no unresolved runtime import on the MCP path');

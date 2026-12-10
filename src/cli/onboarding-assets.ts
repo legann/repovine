@@ -22,7 +22,8 @@
 //   Cursor/Claude -- .cursor/agents/<name>.md or .claude/agents/<name>.md
 //   Init writes (managed, like rules/skills):
 //     sample.project-subagent.md  → @project-subagent-sample (default delegatable implementer)
-//     _TEMPLATE.project-subagent.md → copy scaffold with {{placeholders}}
+//     _TEMPLATE.project-subagent.md.tmpl → copy scaffold with {{placeholders}}; the .tmpl
+//       suffix keeps clients from loading the scaffold itself as an agent
 //   Repos add specialists by copying the template; init does not generate project-specific agents.
 //
 // Shared repovine skill names use a repovine-* prefix so repo-specific skills
@@ -645,18 +646,18 @@ export const COMMANDS: OnboardingAsset[] = [
 export const DEFAULT_PROJECT_SUBAGENT_NAME = 'project-subagent-sample';
 
 export const PROJECT_SUBAGENT_SAMPLE_FILENAME = 'sample.project-subagent.md';
-export const PROJECT_SUBAGENT_TEMPLATE_FILENAME = '_TEMPLATE.project-subagent.md';
+export const PROJECT_SUBAGENT_TEMPLATE_FILENAME = '_TEMPLATE.project-subagent.md.tmpl';
 export const PROJECT_SUBAGENT_SAMPLE_FILENAME_CODEX = 'sample.project-subagent.toml';
-export const PROJECT_SUBAGENT_TEMPLATE_FILENAME_CODEX = '_TEMPLATE.project-subagent.toml';
+export const PROJECT_SUBAGENT_TEMPLATE_FILENAME_CODEX = '_TEMPLATE.project-subagent.toml.tmpl';
 
 /** Relative paths for repovine-managed project subagent scaffold (init writes, clear removes). */
 export const PROJECT_SUBAGENT_SCAFFOLD_PATHS = [
   '.cursor/agents/sample.project-subagent.md',
-  '.cursor/agents/_TEMPLATE.project-subagent.md',
+  '.cursor/agents/_TEMPLATE.project-subagent.md.tmpl',
   '.claude/agents/sample.project-subagent.md',
-  '.claude/agents/_TEMPLATE.project-subagent.md',
+  '.claude/agents/_TEMPLATE.project-subagent.md.tmpl',
   '.codex/agents/sample.project-subagent.toml',
-  '.codex/agents/_TEMPLATE.project-subagent.toml',
+  '.codex/agents/_TEMPLATE.project-subagent.toml.tmpl',
 ] as const;
 
 const SUBAGENT_ORCHESTRATION_POLICY = `The default implementer after \`repovine setup\` is **${DEFAULT_PROJECT_SUBAGENT_NAME}**. Specialist agents are repo-owned copies of \`_TEMPLATE.project-subagent.*\`. Agent identity comes from frontmatter/TOML \`name\`, not filename.

@@ -180,15 +180,17 @@ export function readCursorHooks(filePath) {
 }
 
 /**
- * Parse Claude hook wiring. Project settings nest the event map under a
- * `hooks` key (`.claude/settings.json`); the plugin `hooks/hooks.json` is the
- * event map itself.
+ * Parse Claude hook wiring. Project settings (`.claude/settings.json`) and the
+ * plugin `hooks/hooks.json` both nest the event map under a `hooks` key; Claude
+ * Code reads it from there in both files.
  * @returns {DeclaredHook[]}
  */
 export function readClaudeHooks(filePath) {
   const parsed = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-  const events =
-    parsed.hooks && typeof parsed.hooks === 'object' && !Array.isArray(parsed.hooks) ? parsed.hooks : parsed;
+  const events = parsed.hooks;
+  if (!events || typeof events !== 'object' || Array.isArray(events)) {
+    throw new Error(`${filePath} does not nest its Claude hook event map under a "hooks" object`);
+  }
   const out = [];
   for (const [event, entries] of Object.entries(events)) {
     if (!Array.isArray(entries)) continue;

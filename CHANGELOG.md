@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Claude plugin bundle: `hooks/hooks.json` nests the event map under a `hooks` key. Claude Code rejected the 0.1.2 file and loaded none of the plugin's hooks.
+- Project subagent scaffold is `_TEMPLATE.project-subagent.md.tmpl` (`.toml.tmpl` for Codex). Clients skip the `.tmpl` file. The `.md`/`.toml` scaffold registered an agent named `{{agent-name}}`.
+- Plugin bundles ship agents and skills only. The copy scaffold and the Claude bundle's `CLAUDE.md`/`AGENTS.md` are gone; Claude Code reads neither file from a plugin root.
+- MCP `initialize` reports the package version in `serverInfo.version`. It was hardcoded to `0.1.0`.
+
 ## [0.1.2] - 2026-12-10
 
 ### Added

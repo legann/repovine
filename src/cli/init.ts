@@ -1175,7 +1175,7 @@ export function printSetupNextSteps(target: ClientTarget, options: { noBuild?: b
     }
     console.log(cli.dim('    Agents available: repovine-annotation-writer (batch), repovine-repo-explorer (navigation), repovine-architecture-auditor (audit), repovine-code-reviewer (review).'));
     console.log(styleNextStepLine(`    Default subagent implementer: @${DEFAULT_PROJECT_SUBAGENT_NAME} (sample.project-subagent.md).`));
-    console.log(cli.dim('    Add subagent specialists: copy .claude/agents/_TEMPLATE.project-subagent.md → <role>.md'));
+    console.log(cli.dim('    Add subagent specialists: copy .claude/agents/_TEMPLATE.project-subagent.md.tmpl → <role>.md'));
   }
   if (target === 'cursor' || target === 'all') {
     let step = 1;
@@ -1197,7 +1197,7 @@ export function printSetupNextSteps(target: ClientTarget, options: { noBuild?: b
     }
     console.log(cli.dim('    Agents available: repovine-annotation-writer (batch), repovine-repo-explorer (navigation), repovine-architecture-auditor (audit), repovine-code-reviewer (review).'));
     console.log(styleNextStepLine(`    Default subagent implementer: @${DEFAULT_PROJECT_SUBAGENT_NAME} (sample.project-subagent.md).`));
-    console.log(cli.dim('    Add subagent specialists: copy .cursor/agents/_TEMPLATE.project-subagent.md → <role>.md'));
+    console.log(cli.dim('    Add subagent specialists: copy .cursor/agents/_TEMPLATE.project-subagent.md.tmpl → <role>.md'));
   }
   if (target === 'codex' || target === 'all') {
     console.log(`  ${cli.bold('Codex')}`);
@@ -1216,7 +1216,7 @@ export function printSetupNextSteps(target: ClientTarget, options: { noBuild?: b
     }
     console.log(cli.dim('    Agents available: repovine-annotation-writer (batch), repovine-repo-explorer (navigation), repovine-architecture-auditor (audit), repovine-code-reviewer (review).'));
     console.log(styleNextStepLine(`    Default subagent implementer: ${DEFAULT_PROJECT_SUBAGENT_NAME} (sample.project-subagent.toml).`));
-    console.log(cli.dim('    Add subagent specialists: copy .codex/agents/_TEMPLATE.project-subagent.toml → <role>.toml'));
+    console.log(cli.dim('    Add subagent specialists: copy .codex/agents/_TEMPLATE.project-subagent.toml.tmpl → <role>.toml'));
   }
   console.log('');
   console.log(cli.dim(`Commit ${CONFIG_FILENAME}, ${DOMAINS_CONFIG_FILENAME}, and ${ANNOTATIONS_FILENAME}.`));

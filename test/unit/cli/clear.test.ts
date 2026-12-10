@@ -174,13 +174,13 @@ describe('clearWorkspace', () => {
     expect(fs.existsSync(path.join(tmpDir, '.cursor', 'rules', 'repovine-policy.mdc'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.cursor', 'agents', 'repovine-code-reviewer.md'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.cursor', 'agents', 'sample.project-subagent.md'))).toBe(false);
-    expect(fs.existsSync(path.join(tmpDir, '.cursor', 'agents', '_TEMPLATE.project-subagent.md'))).toBe(false);
+    expect(fs.existsSync(path.join(tmpDir, '.cursor', 'agents', '_TEMPLATE.project-subagent.md.tmpl'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.claude', 'agents', 'repovine-architecture-auditor.md'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.claude', 'agents', 'sample.project-subagent.md'))).toBe(false);
-    expect(fs.existsSync(path.join(tmpDir, '.claude', 'agents', '_TEMPLATE.project-subagent.md'))).toBe(false);
+    expect(fs.existsSync(path.join(tmpDir, '.claude', 'agents', '_TEMPLATE.project-subagent.md.tmpl'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.codex', 'agents', 'repovine-code-reviewer.toml'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.codex', 'agents', 'sample.project-subagent.toml'))).toBe(false);
-    expect(fs.existsSync(path.join(tmpDir, '.codex', 'agents', '_TEMPLATE.project-subagent.toml'))).toBe(false);
+    expect(fs.existsSync(path.join(tmpDir, '.codex', 'agents', '_TEMPLATE.project-subagent.toml.tmpl'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.claude', 'skills', 'repovine-annotations', 'SKILL.md'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.claude', 'skills', 'repovine-review', 'SKILL.md'))).toBe(false);
     expect(fs.existsSync(path.join(tmpDir, '.claude', 'skills', 'repovine-workflow', 'SKILL.md'))).toBe(false);

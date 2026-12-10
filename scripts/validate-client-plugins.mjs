@@ -9,7 +9,9 @@
  * Checks that map to install-time failures:
  *   - every hook command resolves to a script file that exists in the bundle;
  *   - every MCP config pins `repovine@<version>` matching the manifests;
- *   - every client bundle ships an MCP config, a plugin manifest, and INSTALL.md.
+ *   - every client bundle ships an MCP config, a plugin manifest, and INSTALL.md;
+ *   - the Claude hooks file nests its event map under `hooks`;
+ *   - every agent file in a bundle carries a slug `name`.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,6 +46,7 @@ const CLIENTS = {
     mcpFiles: ['.cursor/mcp.json'],
     hookFiles: ['.cursor/hooks.json'],
     hooksDir: '.cursor/hooks',
+    agentsDir: '.cursor/agents',
   },
   claude: {
     marketplace: '.claude-plugin/marketplace.json',
@@ -52,6 +55,7 @@ const CLIENTS = {
     mcpFiles: ['.mcp.json'],
     hookFiles: ['hooks/hooks.json'],
     hooksDir: 'hooks',
+    agentsDir: 'agents',
   },
   codex: {
     marketplace: '.agents/plugins/marketplace.json',
@@ -60,6 +64,7 @@ const CLIENTS = {
     mcpFiles: ['.mcp.json', '.codex/config.toml'],
     hookFiles: ['.codex/config.toml'],
     hooksDir: '.codex/hooks',
+    agentsDir: '.codex/agents',
   },
 };
 
@@ -144,6 +149,39 @@ function checkHooks(client, { bundle, hookFiles, hooksDir }) {
   }
 }
 
+/** Agent name a client registers: frontmatter `name:` (markdown) or `name = "..."` (TOML). */
+const AGENT_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
+
+/**
+ * Every file in an agents dir loads as an agent. Its `name` must be a slug: a
+ * placeholder such as `{{agent-name}}` registers a broken agent, or none.
+ */
+function checkAgents(client, { bundle, agentsDir }) {
+  const dirRel = `${bundle}/${agentsDir}`;
+  const dir = path.join(root, dirRel);
+  if (!fs.existsSync(dir)) {
+    fail(`Missing ${dirRel}`);
+    return;
+  }
+  for (const file of fs.readdirSync(dir).sort()) {
+    const rel = `${dirRel}/${file}`;
+    const text = readText(rel);
+    let name;
+    if (file.endsWith('.md')) {
+      const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+      name = frontmatter && /^name:\s*(.+?)\s*$/m.exec(frontmatter[1])?.[1];
+    } else if (file.endsWith('.toml')) {
+      name = /^name\s*=\s*"([^"]*)"/m.exec(text)?.[1];
+    } else {
+      fail(`${client} agents dir holds ${file}, which is neither .md nor .toml`);
+      continue;
+    }
+    if (!name || !AGENT_NAME_PATTERN.test(name)) {
+      fail(`${rel} must declare a slug agent name, got ${JSON.stringify(name ?? null)}`);
+    }
+  }
+}
+
 /** Every MCP config must declare the repovine server and pin the manifest version. */
 function checkMcpPins(client, { bundle, mcpFiles }, version) {
   for (const rel of mcpFiles) {
@@ -175,6 +213,7 @@ for (const [client, layout] of Object.entries(CLIENTS)) {
   else fail(`${layout.bundle}/${layout.manifest} has no version`);
 
   checkHooks(client, layout);
+  checkAgents(client, layout);
 }
 
 // One version across marketplaces, manifests, and MCP pins: a mismatched pin resolves
@@ -209,12 +248,23 @@ if (claudeManifest.hooks !== undefined) {
 if (fs.existsSync(path.join(root, 'repovine-plugins/claude/.claude/settings.json'))) {
   fail('Claude plugin bundle must not rely on project-scoped .claude/settings.json');
 }
+for (const rel of ['CLAUDE.md', 'AGENTS.md']) {
+  if (fs.existsSync(path.join(root, 'repovine-plugins/claude', rel))) {
+    fail(`Claude plugin bundle ships ${rel}; Claude Code does not load it from a plugin root`);
+  }
+}
 
-// Claude plugin hooks are exec-form: command `node` plus args, args[0] the
-// dispatcher at ${CLAUDE_PLUGIN_ROOT}, the action among the remaining args.
-const claudeHooks = readJson('repovine-plugins/claude/hooks/hooks.json');
+// Claude plugin hooks file: `{ "hooks": { <event>: [...] } }`. Claude Code reads the
+// event map from the `hooks` key and fails the plugin load on any other shape.
+// Hooks are exec-form: command `node` plus args, args[0] the dispatcher at
+// ${CLAUDE_PLUGIN_ROOT}, the action among the remaining args.
+const claudeHooksFile = readJson('repovine-plugins/claude/hooks/hooks.json');
+const claudeHooks = claudeHooksFile.hooks;
+if (!claudeHooks || typeof claudeHooks !== 'object' || Array.isArray(claudeHooks)) {
+  fail('repovine-plugins/claude/hooks/hooks.json must nest its event map under a "hooks" object');
+}
 const claudeHookEntries = [];
-for (const entries of Object.values(claudeHooks)) {
+for (const entries of Object.values(claudeHooks ?? {})) {
   if (!Array.isArray(entries)) continue;
   for (const entry of entries) {
     if (!entry || !Array.isArray(entry.hooks)) continue;
