@@ -28,6 +28,18 @@ npx repovine setup claude # or codex, cursor, all
 
 `setup` connects the selected client to repovine, adds repovine skills, hooks, and instructions, and builds the repository graph.
 
+### Client plugins
+
+The same integrations ship as marketplace plugins in [legann/repovine-client-plugins](https://github.com/legann/repovine-client-plugins). Each plugin pins the MCP server to a release version.
+
+| Client | Install |
+|---|---|
+| Claude Code | `/plugin marketplace add legann/repovine-client-plugins`, then `/plugin install repovine@repovine` |
+| Codex | `codex plugin marketplace add legann/repovine-client-plugins` |
+| Cursor | add `https://github.com/legann/repovine-client-plugins` as a marketplace source, then install `repovine` |
+
+`npx repovine setup` without a client name writes the workspace files (`repovine.config.json`, `repovine.domains.json`, `.gitignore` entries) and builds the graph.
+
 ## The graph model
 
 repovine deterministically derives a graph of cross-unit contracts from repository state. Source and infrastructure plugins translate stack-specific structures into the same vocabulary of packages, modules, exported symbols, templates, runtime resources, and their relationships—so navigation, dependency impact, runtime flow, and configuration work consistently across supported stacks. [Explore the design rationale](DESIGN.md#the-contract-boundary-model-why-these-levels).

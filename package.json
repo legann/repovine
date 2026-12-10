@@ -28,7 +28,9 @@
     "dependency-analysis",
     "code-intelligence",
     "typescript",
-    "cursor-plugin"
+    "cursor-plugin",
+    "claude-code-plugin",
+    "codex-plugin"
   ],
   "scripts": {
     "clean": "node scripts/clean.mjs",

@@ -11,7 +11,9 @@
  *   - every MCP config pins `repovine@<version>` matching the manifests;
  *   - every client bundle ships an MCP config, a plugin manifest, and INSTALL.md;
  *   - the Claude hooks file nests its event map under `hooks`;
- *   - every agent file in a bundle carries a slug `name`.
+ *   - every agent file in a bundle carries a slug `name`;
+ *   - every bundle ships a README.md of at least 40 words, the floor the
+ *     claude.ai plugin directory accepts.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -182,6 +184,19 @@ function checkAgents(client, { bundle, agentsDir }) {
   }
 }
 
+const README_MIN_WORDS = 40;
+
+/** Plugin directories display the bundle README and reject one under the word floor. */
+function checkReadme(client, { bundle }) {
+  const rel = `${bundle}/README.md`;
+  if (!fs.existsSync(path.join(root, rel))) {
+    fail(`Missing ${rel}`);
+    return;
+  }
+  const words = readText(rel).split(/\s+/).filter(Boolean).length;
+  if (words < README_MIN_WORDS) fail(`${rel} has ${words} words; plugin directories require at least ${README_MIN_WORDS}`);
+}
+
 /** Every MCP config must declare the repovine server and pin the manifest version. */
 function checkMcpPins(client, { bundle, mcpFiles }, version) {
   for (const rel of mcpFiles) {
@@ -214,6 +229,7 @@ for (const [client, layout] of Object.entries(CLIENTS)) {
 
   checkHooks(client, layout);
   checkAgents(client, layout);
+  checkReadme(client, layout);
 }
 
 // One version across marketplaces, manifests, and MCP pins: a mismatched pin resolves

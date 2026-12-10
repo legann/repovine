@@ -137,6 +137,15 @@ describe('renderPluginRepo', () => {
       expect(fs.readdirSync(dir).filter((file) => file.startsWith('_TEMPLATE'))).toEqual([]);
     }
 
+    // Each bundle README names the MCP launch and discloses every fetch and write location.
+    for (const client of ['cursor', 'claude', 'codex']) {
+      const readme = fs.readFileSync(path.join(outRoot, 'repovine-plugins', client, 'README.md'), 'utf-8');
+      expect(readme).toContain('`npx -y repovine@0.1.0-test`');
+      for (const disclosed of ['npm registry', '<repo>/.repovine/', '<repo>/repovine.annots.json', 'Hugging Face', 'no telemetry']) {
+        expect(readme).toContain(disclosed);
+      }
+    }
+
     // Each bundle ships exactly one hook file: the dispatcher.
     expect(fs.readdirSync(path.join(outRoot, 'repovine-plugins', 'cursor', '.cursor', 'hooks')))
       .toEqual(['repovine-client-dispatcher.mjs']);

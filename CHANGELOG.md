@@ -3,6 +3,13 @@
 All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Plugin bundles ship a `README.md`: components, plus every download, process, and file write with its trigger and location. `validate-client-plugins` requires one of at least 40 words in each bundle, the claude.ai plugin directory floor.
+- README: client plugin install commands for Claude Code, Codex, and Cursor.
+
 ## [0.1.3] - 2026-12-10
 
 ### Fixed

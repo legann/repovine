@@ -20,6 +20,7 @@ import {
   CODEX_SHARED_SKILLS,
   CURSOR_RULES,
   CURSOR_SHARED_SKILLS,
+  DEFAULT_PROJECT_SUBAGENT_NAME,
   PROJECT_SAMPLE_SUBAGENT_MD,
   PROJECT_SUBAGENT_SAMPLE_FILENAME,
   PROJECT_SUBAGENT_SAMPLE_FILENAME_CODEX,
@@ -394,6 +395,16 @@ function renderCursorBundle(
     written,
   );
   writeUtf8(path.join(bundleRoot, 'INSTALL.md'), cursorInstallMd(version), written);
+  writeUtf8(
+    path.join(bundleRoot, 'README.md'),
+    bundleReadmeMd({
+      clientLabel: 'Cursor',
+      version,
+      skills: [...COMMANDS, ...CURSOR_SHARED_SKILLS],
+      extraRows: [['Rules', assetNames(CURSOR_RULES)]],
+    }),
+    written,
+  );
 }
 
 function renderClaudeBundle(bundleRoot: string, outRoot: string, version: string, written: string[]): void {
@@ -426,6 +437,11 @@ function renderClaudeBundle(bundleRoot: string, outRoot: string, version: string
     written,
   );
   writeUtf8(path.join(bundleRoot, 'INSTALL.md'), claudeInstallMd(version), written);
+  writeUtf8(
+    path.join(bundleRoot, 'README.md'),
+    bundleReadmeMd({ clientLabel: 'Claude Code', version, skills: [...COMMANDS, ...CLAUDE_SHARED_SKILLS] }),
+    written,
+  );
 }
 
 function renderCodexBundle(bundleRoot: string, outRoot: string, version: string, written: string[]): void {
@@ -461,6 +477,16 @@ function renderCodexBundle(bundleRoot: string, outRoot: string, version: string,
     written,
   );
   writeUtf8(path.join(bundleRoot, 'INSTALL.md'), codexInstallMd(version), written);
+  writeUtf8(
+    path.join(bundleRoot, 'README.md'),
+    bundleReadmeMd({
+      clientLabel: 'Codex',
+      version,
+      skills: [...COMMANDS, ...CODEX_SHARED_SKILLS],
+      extraRows: [['Instructions', '`AGENTS.md`']],
+    }),
+    written,
+  );
 }
 
 function renderMarketplaces(
@@ -639,6 +665,60 @@ npm install @huggingface/transformers
 Installing repovine does not pull it: its ONNX runtime weighs ~700 MB. Without it the build logs
 one warning and search stays on the token index.
 `;
+
+interface BundleReadmeInput {
+  clientLabel: string;
+  version: string;
+  skills: readonly OnboardingAsset[];
+  /** Client-specific component rows: [component, contents]. */
+  extraRows?: ReadonlyArray<readonly [string, string]>;
+}
+
+function assetNames(assets: readonly OnboardingAsset[]): string {
+  return assets.map((asset) => `\`${asset.name}\``).join(', ');
+}
+
+/**
+ * Bundle README: the bundle's components and everything the plugin runs, fetches, and writes.
+ * Plugin directories display this file and review the plugin against its disclosure, so the
+ * table lists every network fetch and every file write the MCP server, hooks, and CLI perform.
+ */
+function bundleReadmeMd({ clientLabel, version, skills, extraRows = [] }: BundleReadmeInput): string {
+  const agents = `${assetNames(AGENTS)}, \`${DEFAULT_PROJECT_SUBAGENT_NAME}\``;
+  const extra = extraRows.map(([component, contents]) => `| ${component} | ${contents} |\n`).join('');
+  return `# repovine ${clientLabel} plugin
+
+repovine is a local MCP server. It derives a graph of the open repository: packages, modules, exported symbols, entrypoints, configuration, and runtime resources. Agents query the graph and keep shared annotations in the repository. This plugin connects repovine to ${clientLabel}.
+
+## Components
+
+| Component | Contents |
+|---|---|
+| MCP server | \`${REPOVINE_MCP_SERVER_NAME}\`: \`npx -y repovine@${version}\` over stdio |
+| Skills | ${assetNames(skills)} |
+| Agents | ${agents} |
+| Hooks | Boundary advisory before edits, stale-graph notice after edits, MCP hint at session start |
+${extra}
+## Runs, fetches, and writes
+
+| Action | Trigger | Location |
+|---|---|---|
+| Downloads \`repovine@${version}\` and its dependencies from the npm registry | First MCP server start | npm cache |
+| Reads repository files and builds the graph in-process | Server start, \`refresh_context\` | Local |
+| Writes the graph cache and advisory state | Graph build, \`decline_advisory\` | \`<repo>/.repovine/\` |
+| Writes annotations | \`write_annotation\`, \`merge_annotations\`, \`refresh_context\` with \`cleanupOrphans\` | \`<repo>/repovine.annots.json\` |
+| Runs read-only \`git\` commands: \`rev-parse\`, \`ls-files\`, \`cat-file\`, \`diff\`, \`show\` | Annotation merge checks; \`repovine delivery\` and \`repovine agents\` commands | Local |
+| Hooks read \`.repovine/\` and \`repovine.annots.json\`, then print advisory text | Before and after edits, session start | Local |
+| Downloads the MiniLM embedding model (~91 MB) from Hugging Face | First semantic search, only with \`@huggingface/transformers\` installed in the repository | \`~/.cache/repovine/models\`; \`%LOCALAPPDATA%\\repovine\\models\` on Windows; \`REPOVINE_MODEL_CACHE\` overrides |
+| Writes \`repovine.config.json\`, \`repovine.domains.json\`, and \`.gitignore\` entries | \`npx repovine@${version} setup\`, run by hand (see [INSTALL.md](INSTALL.md)) | \`<repo>/\` |
+
+repovine sends no telemetry. The MCP server and hooks make no other network requests.
+
+## Source and license
+
+Engine source: ${REPOVINE_ENGINE_REPOSITORY}. License: MIT.
+`;
+}
 
 function cursorInstallMd(version: string): string {
   return `# repovine Cursor plugin

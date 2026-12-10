@@ -160,6 +160,18 @@ describe('validate-client-plugins', () => {
     expect(result.output).toContain('ships CLAUDE.md');
   });
 
+  it('fails when a bundle README is missing or under the directory word floor', () => {
+    const outRoot = render();
+    fs.rmSync(path.join(outRoot, 'repovine-plugins', 'cursor', 'README.md'));
+    fs.writeFileSync(path.join(outRoot, 'repovine-plugins', 'claude', 'README.md'), '# repovine\n\nGraph MCP.\n', 'utf-8');
+
+    const result = validate(outRoot);
+
+    expect(result.code).toBe(1);
+    expect(result.output).toContain('Missing repovine-plugins/cursor/README.md');
+    expect(result.output).toContain('repovine-plugins/claude/README.md has 4 words');
+  });
+
   it('fails when the Claude manifest points hooks at the auto-loaded default file', () => {
     const outRoot = render();
     const manifestPath = path.join(outRoot, 'repovine-plugins', 'claude', '.claude-plugin', 'plugin.json');
