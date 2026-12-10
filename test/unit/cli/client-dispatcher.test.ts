@@ -173,6 +173,31 @@ describe('repovine-client-dispatcher', () => {
       expect(out.additional_context).toBeUndefined();
     });
 
+    it('quotes the Claude Code MCP server and tool names for project setup', () => {
+      const res = runAction('session-mcp-hint', 'claude', {});
+      const context = JSON.parse(res.stdout.trim()).hookSpecificOutput.additionalContext as string;
+      expect(context).toContain('server name: repovine;');
+      expect(context).toContain('mcp__repovine__search_context');
+    });
+
+    it('quotes the plugin-prefixed MCP server and tool names in plugin scope', () => {
+      const res = runDispatcher(['session-mcp-hint', 'claude', 'plugin'], '{}');
+      expect(res.status).toBe(0);
+      const context = JSON.parse(res.stdout.trim()).hookSpecificOutput.additionalContext as string;
+      expect(context).toContain('server name: plugin:repovine:repovine;');
+      expect(context).toContain('mcp__plugin_repovine_repovine__search_context');
+      expect(context).not.toContain('mcp__repovine__');
+    });
+
+    it('names only the server for codex and cursor', () => {
+      for (const client of ['codex', 'cursor'] as const) {
+        const res = runAction('session-mcp-hint', client, {}, { CURSOR_WORKSPACE_ROOT: tmpDir });
+        const out = JSON.parse(res.stdout.trim());
+        expect(out.hookSpecificOutput.additionalContext).toContain('(server name: repovine)');
+        expect(out.hookSpecificOutput.additionalContext).not.toContain('mcp__');
+      }
+    });
+
     it('emits the dual-key sessionStart shape for cursor', () => {
       const res = runAction('session-mcp-hint', 'cursor', {}, { CURSOR_WORKSPACE_ROOT: tmpDir });
       expect(res.status).toBe(0);

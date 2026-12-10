@@ -278,7 +278,8 @@ export type ClaudeHooksSettings = Record<ClaudeHookEvent, ClaudeHookEntry[]>;
  * substitutes `${VAR}` references in command/args itself, so no `shell` field
  * is emitted. `scope` selects the root the dispatcher path is anchored to:
  * `${CLAUDE_PROJECT_DIR}` (project settings) or `${CLAUDE_PLUGIN_ROOT}`
- * (plugin bundle).
+ * (plugin bundle). Plugin hooks also pass `plugin` as the dispatcher's scope
+ * argument, so the session hint quotes the plugin-prefixed MCP tool names.
  */
 export function buildClaudeHooksSettings(scope: 'project' | 'plugin'): ClaudeHooksSettings {
   const settings = {} as ClaudeHooksSettings;
@@ -286,7 +287,9 @@ export function buildClaudeHooksSettings(scope: 'project' | 'plugin'): ClaudeHoo
     const hook: ClaudeHookExec = {
       type: 'command',
       command: 'node',
-      args: [hookDispatcherPath('claude', scope), row.action, 'claude'],
+      args: scope === 'plugin'
+        ? [hookDispatcherPath('claude', scope), row.action, 'claude', 'plugin']
+        : [hookDispatcherPath('claude', scope), row.action, 'claude'],
     };
     // `matcher` is absent (not undefined-valued) on SessionStart entries.
     const entry: ClaudeHookEntry = row.matcher !== undefined

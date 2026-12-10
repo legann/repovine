@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { afterEach, describe, expect, it } from '@jest/globals';
 import { renderPluginRepo, wipePluginOutRoot } from '../../../src/cli/plugin-render.js';
 
@@ -90,15 +91,37 @@ describe('renderPluginRepo', () => {
     // Exec form: node + plugin-root dispatcher args; no project-scoped remnants.
     expect(claudeHooks.PreToolUse[0]?.hooks[0]?.command).toBe('node');
     expect(claudeHooks.PreToolUse[0]?.hooks[0]?.args).toEqual(
-      ['${CLAUDE_PLUGIN_ROOT}/hooks/repovine-client-dispatcher.mjs', 'boundary-notice', 'claude'],
+      ['${CLAUDE_PLUGIN_ROOT}/hooks/repovine-client-dispatcher.mjs', 'boundary-notice', 'claude', 'plugin'],
     );
     expect(claudeHooks.PostToolUse[0]?.hooks[0]?.args).toEqual(
-      ['${CLAUDE_PLUGIN_ROOT}/hooks/repovine-client-dispatcher.mjs', 'stale-graph-notice', 'claude'],
+      ['${CLAUDE_PLUGIN_ROOT}/hooks/repovine-client-dispatcher.mjs', 'stale-graph-notice', 'claude', 'plugin'],
     );
     expect(claudeHooks.SessionStart[0]?.hooks[0]?.args).toEqual(
-      ['${CLAUDE_PLUGIN_ROOT}/hooks/repovine-client-dispatcher.mjs', 'session-mcp-hint', 'claude'],
+      ['${CLAUDE_PLUGIN_ROOT}/hooks/repovine-client-dispatcher.mjs', 'session-mcp-hint', 'claude', 'plugin'],
     );
     expect(JSON.stringify(claudeHooks)).not.toContain('$CLAUDE_PROJECT_DIR');
+
+    // The bundled SessionStart hook quotes the tool names Claude Code derives from the
+    // plugin name and the MCP server key: mcp__plugin_<plugin>_<server>__<tool>.
+    const claudeBundle = path.join(outRoot, 'repovine-plugins', 'claude');
+    const pluginName = (JSON.parse(
+      fs.readFileSync(path.join(claudeBundle, '.claude-plugin', 'plugin.json'), 'utf-8'),
+    ) as { name: string }).name;
+    const [serverKey] = Object.keys((JSON.parse(
+      fs.readFileSync(path.join(claudeBundle, '.mcp.json'), 'utf-8'),
+    ) as { mcpServers: Record<string, unknown> }).mcpServers);
+    const sessionArgs = (claudeHooks.SessionStart[0]?.hooks[0]?.args ?? [])
+      .map((arg) => arg.replace('${CLAUDE_PLUGIN_ROOT}', claudeBundle));
+    const hint = spawnSync(process.execPath, sessionArgs, {
+      input: '{}',
+      encoding: 'utf-8',
+      env: { ...process.env, CLAUDE_PROJECT_DIR: outRoot },
+    });
+    expect(hint.status).toBe(0);
+    const hintContext = (JSON.parse(hint.stdout) as { hookSpecificOutput: { additionalContext: string } })
+      .hookSpecificOutput.additionalContext;
+    expect(hintContext).toContain(`server name: plugin:${pluginName}:${serverKey};`);
+    expect(hintContext).toContain(`mcp__plugin_${pluginName}_${serverKey}__search_context`);
     expect(fs.existsSync(path.join(outRoot, 'repovine-plugins', 'claude', '.claude', 'settings.json'))).toBe(false);
     // Claude Code loads neither file from a plugin root.
     expect(fs.existsSync(path.join(outRoot, 'repovine-plugins', 'claude', 'CLAUDE.md'))).toBe(false);

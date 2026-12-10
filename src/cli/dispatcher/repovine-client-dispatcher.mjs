@@ -10,9 +10,12 @@
 // with PascalCase event names.
 //
 // CLI contract:
-//   node repovine-client-dispatcher.mjs <action> [client]
+//   node repovine-client-dispatcher.mjs <action> [client] [scope]
 //     action: boundary-notice | stale-graph-notice | session-mcp-hint
 //     client: claude | codex | cursor (default: claude; codex shares claude's shape)
+//     scope:  project | plugin (default: project). Claude Code names a plugin's
+//             MCP server and tools after the plugin, and the session hint
+//             quotes those names.
 // stdin: one JSON hook payload from the host client.
 //
 // Advisory only: every run exits 0. Unknown actions and missing index/config
@@ -33,6 +36,20 @@ const CLIENTS = new Set(['claude', 'codex', 'cursor']);
 const action = process.argv[2];
 const client = CLIENTS.has(process.argv[3]) ? process.argv[3] : 'claude';
 const cursorStyle = client === 'cursor';
+const scope = process.argv[4] === 'plugin' ? 'plugin' : 'project';
+
+// MCP server name and tool-name prefix as Claude Code exposes them per scope.
+const CLAUDE_MCP_NAMING = {
+  project: { server: 'repovine', toolPrefix: 'mcp__repovine__' },
+  plugin: { server: 'plugin:repovine:repovine', toolPrefix: 'mcp__plugin_repovine_repovine__' },
+};
+
+function mcpAvailabilityLine() {
+  if (client !== 'claude') return 'repovine MCP is available (server name: repovine). ';
+  const { server, toolPrefix } = CLAUDE_MCP_NAMING[scope];
+  return `repovine MCP is available (server name: ${server}; tool names start with ${toolPrefix}, ` +
+    `e.g. ${toolPrefix}search_context). `;
+}
 
 // Event names per emit kind, in each host's casing.
 const EVENT_NAMES = {
@@ -295,7 +312,7 @@ function runSessionMcpHint(data) {
 
   emit(
     'session-mcp-hint',
-    'repovine MCP is available (server name: repovine). ' +
+    mcpAvailabilityLine() +
       'For any non-trivial task, START with repovine MCP tools search_context or map_context; do not grep or read files first. ' +
       'The MCP provides structure, annotations, entrypoints, dependency analysis, config surface, and flow tracing. ' +
       'After editing files, call repovine MCP tool refresh_context to refresh the syntax index before further structural navigation. ' +
