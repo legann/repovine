@@ -1,0 +1,188 @@
+# Bench kibana-correctness-fleet — Baseline run 3 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a2864f880372f3.
+# Gate: pass — correctness gate (C1, G1 and ID compatibility), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Fleet turns stream IDs into OpenTelemetry configuration, then check where the two IDs collide and which other integrations share that code. I’ll keep the patch to implementation files.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 145 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 931 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 78 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 920 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 442 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 712 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 267 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 354 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 277 line(s)]
+
+I found the overwrite in Fleet’s collector generator. It replaces dots with hyphens, so both streams get the same receiver and pipeline keys. I’ll resolve collisions there and preserve the generated names for streams that are already unique. This checkout blocks the repository’s test and build commands, so I’ll use source and diff checks for verification.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 231 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 8 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 75 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 144 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+Full agent policies and integration previews both use the same generator. I’ll make it reserve every existing OTel suffix before assigning alternatives. That protects a third stream such as [expr] and keeps the result stable if Fleet changes the input order.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 98 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 293 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 216 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 249 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 6 line(s)]
+
+The patch now gives the two streams separate receiver and pipeline keys. I’m checking that extension references, routing processors, and output connections all use the matching key, including when a policy already contains a numbered name.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 144 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 69 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+The source review confirmed that the same suffix reaches receiver definitions, pipeline references, extensions, and routing transforms. I also added a guard so a new numbered key can’t overwrite a configured output pipeline. [expr] passed, and only the collector implementation changed.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 160 line(s)]
+
+Implemented the fix in otel_collector.ts. This is the only file changed.
+
+### Changed behavior
+
+Fleet previously converted dots to hyphens when generating collector keys, causing [value] and [expr] to overwrite each other.
+
+The patch assigns distinct, deterministic keys to colliding streams while preserving existing keys for non-colliding streams. Receivers, processors, extensions, and pipelines use the corresponding unique keys consistently. **Your original stream IDs remain unchanged.**
+
+### Deliberately unchanged paths
+
+- get_input_with_ids.ts#L60 preserves user-supplied stream IDs.
+- full_agent_policy.ts#L231 and get_template_inputs.ts#L257 already use the shared generator, so both inherit the fix.
+- package_policies_to_agent_inputs.ts#L282 handles dataset routing independently. Its behavior is unchanged.
+
+### Verification and residual risks
+
+[expr] passed. No tests were added or modified. The workspace blocks dependency installation, tests, linting, and type checking, so runtime behavior remains unverified.
+
+Changing the membership of a collision group can change its generated component names, potentially affecting receiver state associated with those names. Non-colliding integrations retain their existing names.

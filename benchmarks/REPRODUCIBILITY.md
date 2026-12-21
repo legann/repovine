@@ -1,12 +1,10 @@
 # Reproduction Envelope
 
-This document records the execution envelope and manual rerun procedure for the published 320-run corpus.
-
-The machine-readable corpus inventory is [`manifest.json`](manifest.json).
+The [440-run corpus](manifest.json) includes 320 Claude Code sessions and 120 Codex sessions. Use the [Claude Code checklist](#manual-rerun-checklist) or the instructions for [GPT-6.3 Astra](#gpt-63-astra) and [GPT-6.2 Sol](#gpt-62-sol) below.
 
 ## Recorded runtime
 
-| Dimension | Published corpus |
+| Dimension | Claude Code |
 |---|---|
 | Repovine | `0.1.0` |
 | Agent client | Claude Code CLI `2.1.*`; the exact per-run build was not retained |
@@ -62,6 +60,24 @@ claude -p "<task prompt>" \
 
 ## Published evidence and reruns
 
-The published package contains redacted transcripts, prompts, pins, annotations, structural predicates, per-run facts, and transcript gate metadata. The transcripts omit upstream source and submitted code under the [redaction rules](METHODOLOGY.md#redaction); licensing details are in [README.md#license](README.md#license).
+The published package contains redacted transcripts, prompts, pins, annotations, gate definitions, per-run facts, and transcript gate metadata. The transcripts omit upstream source and submitted code under the [redaction rules](METHODOLOGY.md#redaction); licensing details are in [README.md#license](README.md#license).
 
-The checklist above defines the current manual rerun procedure.
+---
+
+## Update · 20/12/2026
+
+### GPT-6.3 Astra
+
+For [Scorecard Filters](restraint/kibana-restraint-scorecard-filters/README.md), [Fleet](correctness/kibana-correctness-fleet/README.md) and [SLO](correctness/kibana-correctness-slo-burn-rate/README.md), use Codex CLI `0.177.4` with `gpt-6.3-astra` and `model_reasoning_effort=xhigh`. Run ten fresh sessions per arm at the [case pin](manifest.json). Disable memories, apps and plugins, and use a clean worktree and isolated profile for each run.
+
+Neither Kibana pin configures an MCP server. Both arms retain the repository’s native instructions, documentation and skills. Repovine is the only MCP server added in the treatment arm.
+
+In both arms, start without installed project dependencies. Use the same command wrappers to block package installation and Kibana’s standard build, lint, type-check and test commands, including the corresponding Node scripts. Keep standalone checks available as described in the [execution environment](METHODOLOGY.md#environment).
+
+For baseline, ignore user configuration and disable MCP servers. For Repovine `0.1.3`, load the case’s unchanged annotation export, bootstrap files, hooks and skills. Use a private warm graph cache without session history and a fresh Repovine MCP server.
+
+Submit the published prompt once per session. Capture the complete final diff, including untracked files. Run the case checks separately after the session, without sending evaluator feedback to the agent.
+
+### GPT-6.2 Sol
+
+Follow the [GPT-6.3 Astra procedure](#gpt-63-astra) with `gpt-6.2-sol` at `model_reasoning_effort=xhigh`. Use the same Kibana pin, prompt, annotation export and scoring rules for [Scorecard Filters](restraint/kibana-restraint-scorecard-filters/README.md), [Fleet](correctness/kibana-correctness-fleet/README.md) and [SLO](correctness/kibana-correctness-slo-burn-rate/README.md). Score all 30 baseline sessions before starting the 30 Repovine sessions, with ten runs per case in each arm. See the [Sol scoring protocol](METHODOLOGY.md#gpt-62-sol-case-selection-and-scoring).

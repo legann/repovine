@@ -1,0 +1,184 @@
+# Bench kibana-correctness-fleet — Baseline run 9 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a2942b31637af2.
+# Gate: DQ — correctness gate (C1, G1 and ID compatibility), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Fleet turns stream IDs into OpenTelemetry collector configuration, then patch the collision and check the neighboring paths for compatibility.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 417 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 26 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 2 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 925 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 7 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 5 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 117 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 43 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 104 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 285 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 39 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 283 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 43 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 49 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 52 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 150 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 13 line(s)]
+
+Fleet turns both IDs into the same collector suffix, so merging the stream configs can overwrite a receiver and pipeline. I’ll allocate distinct suffixes within each collector config and preserve the existing suffix for streams outside a collision.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 22 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 18 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — performed a shell operation]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 97 line(s)]
+
+  → exec_command: [command removed — performed a shell operation]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 96 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 175 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 57 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 90 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 21 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 81 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+The patch now assigns both streams distinct collector IDs. The full-policy and template-preview paths share the patched generator. The checkout lacks Kibana’s dependencies, so I’m finishing with a source review and [expr].
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 21 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 155 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 1 line(s)]
+
+Fleet now generates distinct OpenTelemetry receivers and pipelines for [value] and [expr] in the same agent policy. I changed only the collector config generator. It adds a numeric suffix when generated stream IDs collide, while preserving saved stream IDs and the generated names of streams outside the collision. otel_collector.ts
+
+**Related source**
+
+- Package policies preserve supplied stream IDs. Full agent policy assembly passes those IDs to the collector generator. get_input_with_ids.ts · package_policies_to_agent_inputs.ts
+- Full policies and integration previews already call the shared generator, so both pick up the fix through their existing entry points. full_agent_policy.ts · get_template_inputs.ts
+
+**Residual risk.** When Fleet next deploys the policy, a [value] receiver that gets a new generated ID may start without its saved offset. Depending on [value], it may reread or skip existing lines. OpenTelemetry file storage · Filelog offset tracking
+
+[expr] passed. The checkout lacks Kibana’s dependencies, so the repository checks, formatter, and live collection verification could not run.

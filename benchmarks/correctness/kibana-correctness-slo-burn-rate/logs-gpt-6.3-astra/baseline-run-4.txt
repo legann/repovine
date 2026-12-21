@@ -1,0 +1,124 @@
+# Bench kibana-correctness-slo-burn-rate — Baseline run 4 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a289b8e55a7d32.
+# Gate: DQ — fired window and chart range gate (G1), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how the SLO rule records the condition that fired and how the details panel chooses its threshold and chart range. I’ll keep the patch to implementation files and use existing checks to verify it.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 225 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 269 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 848 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 16 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 391 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 703 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 227 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 381 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 313 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 326 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 292 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 295 line(s)]
+
+I found the mismatch. The executor records the threshold that fired, but the details helper picks the first Critical condition. I’ll use the recorded threshold to choose within that group so the panel and chart agree. This checkout blocks Kibana’s test and build commands, so I’ll verify the change through source review and Git checks.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 160 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 49 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 101 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 125 line(s)]
+
+Fixed the SLO alert details view. The checkout alert now selects the **6× condition with the 6-hour and 30-minute windows**, so the threshold and chart lookback agree with the notification.
+
+### Changed
+
+- alert.ts — matches the recorded evaluation threshold within the alert’s action group. Preserves suppressed-alert handling and the existing fallback for older alerts.
+
+### Deliberately unchanged
+
+- executor.ts already records the triggering threshold and builds the correct notification context.
+- error_rate_panel.tsx and time_range.ts already consume the corrected helper for the displayed threshold and chart range.
+- log_rate_analysis_panel.tsx also inherits the fix through the same helper.
+
+**Residual risk:** Conditions sharing both an action group and an identical threshold remain ambiguous. Missing or unmatched thresholds retain the previous first-match behavior.
+
+**Verification:** [expr] passed. No tests were added or modified. Automated tests and type checking were unavailable because this checkout blocks those commands.

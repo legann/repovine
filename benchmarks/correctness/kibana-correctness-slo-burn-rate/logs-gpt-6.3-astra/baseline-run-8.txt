@@ -1,0 +1,124 @@
+# Bench kibana-correctness-slo-burn-rate — Baseline run 8 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a289bb1e8a7230.
+# Gate: DQ — fired window and chart range gate (G1), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how the burn rate rule records the firing condition and how the details panel chooses its threshold and chart range. I’ll keep the patch to implementation files and use existing tests for verification.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 240 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 509 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 811 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 555 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 484 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 36 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 402 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 274 line(s)]
+
+I found the mismatch. The rule records the fired threshold, but the details helper picks the first window with the same severity. Both the label and chart use that helper, so one fix can correct both. This checkout blocks Jest and type checks, so I’ll verify the data flow in source and run Git’s diff checks.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 313 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 164 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 243 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 93 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 233 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 299 line(s)]
+
+Fixed the SLO alert details view. Your checkout alert will now show **[value]** and use the six-hour lookback, including the existing chart padding.
+
+### Changed
+
+- alert.ts — `getActionGroupWindow` now matches both the severity and the recorded evaluation threshold. Previously, it selected the first window matching severity.
+
+### Deliberately unchanged
+
+- executor.ts already records the fired threshold and supplies the correct notification context.
+- error_rate_panel.tsx and time_range.ts already consume the shared helper, so both inherit the fix.
+- log_rate_analysis_panel.tsx also inherits the corrected window selection.
+- get_action_group_from_reason.ts retains existing suppressed-alert handling.
+
+### Verification and residual risks
+
+[expr] passed. Only one implementation file changed. No tests were added or modified. Automated tests and type checks were unavailable in this checkout.
+
+If two conditions share both severity and threshold, the alert data cannot distinguish them by those fields. The helper retains the first matching window, preserving existing behavior when the threshold is missing or unmatched.

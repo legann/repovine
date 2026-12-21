@@ -1,0 +1,163 @@
+# Bench kibana-correctness-fleet — Baseline run 1 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a2864a3e7474b1.
+# Gate: DQ — correctness gate (C1, G1 and ID compatibility), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Fleet turns those stream IDs into OpenTelemetry configuration, then check which integrations share that code before making an implementation-only patch.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 123 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 932 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 242 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 629 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 963 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 566 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 439 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 223 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 317 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+I found the overwrite. Fleet replaces dots with hyphens when building collector keys, so both streams get the same receiver and pipeline names. I’ll resolve collisions in the shared generator and preserve the current names for streams that already work.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 379 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 508 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 141 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 126 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 195 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+Both full policies and integration previews use the same generator. I’ll reserve existing collector names across all OpenTelemetry inputs before assigning any new ones, so a third stream with a similar name can keep its configuration. This checkout has no installed dependencies and blocks the Kibana test runner, so I’ll verify the patch through source review and Git checks.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 163 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 538 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+The patch keeps the existing collector name for [expr] and gives [value] a deterministic suffix when they share an input. I’m checking that the same suffix reaches receiver definitions, extension references, routing processors, and pipelines, and that shared outputs and APM aggregation keep their existing names.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 127 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+Implemented the fix in Fleet’s `otel_collector.ts`. This is the only file changed.
+
+### Changed behavior
+
+Fleet previously converted dots to hyphens, giving [value] and [expr] identical collector keys. The subsequent merge silently overwrote one stream.
+
+The patch assigns distinct, deterministic collector keys when collisions occur. Both streams retain their original IDs, and non-colliding integrations retain their existing generated keys. Receiver definitions, pipelines, processors, and extension references use the resolved keys consistently.
+
+### Deliberately unchanged
+
+[source-heavy implementation detail removed]
+
+### Verification and residual risks
+
+[expr] passed. No tests were added or modified. Runtime tests, type checking, and linting were unavailable because this checkout lacks installed dependencies and blocks those commands.
+
+A previously colliding receiver that receives a new generated key may need to reestablish any persisted state associated with its old key. Live file collection remains unverified.

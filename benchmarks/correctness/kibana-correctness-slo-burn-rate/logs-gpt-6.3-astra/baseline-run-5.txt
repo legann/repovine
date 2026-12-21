@@ -1,0 +1,162 @@
+# Bench kibana-correctness-slo-burn-rate — Baseline run 5 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a289b914127332.
+# Gate: DQ — fired window and chart range gate (G1), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how the alert reason and details panel each select a burn rate condition, then patch the mismatch and run the existing checks. I’ll leave tests unchanged.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 99 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 434 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 731 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 43 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 360 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 564 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 279 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 528 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 248 line(s)]
+
+The details helper picks the first Critical condition. The executor already records the threshold that fired, and both the panel and chart use that helper. I’ll use the recorded threshold to distinguish conditions in the same group. This checkout blocks bootstrap and test runs, so I’ll verify the data flow and patch statically.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 403 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 146 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 177 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 238 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 73 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 340 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 138 line(s)]
+
+The patch is confined to `getActionGroupWindow`. I confirmed that the chart, threshold label, APM panels, and log analysis all use its result. If two conditions share both the group and threshold, the alert payload has no window ID to distinguish them, so the helper keeps the first match.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts
+    [edit applied]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 63 line(s)]
+
+Fixed the alert details view. Your checkout alert will now show **[value]** and use the six-hour lookback, including the existing chart padding.
+
+### Changed
+
+- alert.ts now matches the action group and recorded evaluation threshold to select the condition that fired. Previously, it selected the first condition in the group.
+
+### Deliberately unchanged
+
+- Rule executor already records the correct threshold and notification context.
+- Error rate panel and chart time range already consume the shared selector, so both inherit the fix.
+- Suppressed alert handling retains its existing behavior.
+- Nightshift alert context independently selects the longest evidence window for investigations.
+
+### Residual risks and verification
+
+Conditions sharing both severity and threshold remain ambiguous because the alert payload lacks a fired-window ID. Missing or unmatched thresholds retain the previous first-window fallback.
+
+[expr] passed. The checkout blocks dependency installation and automated tests, and formatting could not run because dependencies are missing. No tests were added or modified.

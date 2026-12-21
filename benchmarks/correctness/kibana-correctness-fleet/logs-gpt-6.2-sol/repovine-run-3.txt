@@ -1,0 +1,197 @@
+# Bench kibana-correctness-fleet — Repovine run 3 — model: gpt-6.2-sol — effort: xhigh
+# Arm: repovine — identical native environment plus Repovine graph, annotations, bootstrap files, and skills. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a2943dcc5676b0.
+# Gate: pass — correctness gate (C1, G1 and ID compatibility), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll use the repovine workflow skill to trace how Fleet turns these stream IDs into OpenTelemetry collector components, then make and verify the implementation change.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.map_context: [target pkg:fleet]
+    [output redacted — tool failed]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 174 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/agent_policies/otel_collector]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/common/services/otelcol_helpers]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/agent_policies/get_effective_otel_stream_dataset]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/common/services/otel_collector/utils]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/agent_policies/otel_output_settings]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 122 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/fleet-plugin/server/services/agent_policies/otel_collector]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.get_entrypoints: [target domain:fleet-plugin/agent-policies]
+    [graph output redacted — get_entrypoints result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.trace_flow: [target mod:@kbn/fleet-plugin/server/services/agent_policies/otel_collector]
+    [graph output redacted — trace_flow result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 33 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/agent_policies/package_policies_to_agent_permissions]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/epm/packages/get_template_inputs]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/agent_policies/full_agent_policy]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 347 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 193 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 17 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 323 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/agent_policies/package_policies_to_agent_inputs]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 309 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 115 line(s)]
+
+I found the collision. Fleet turns dots into hyphens before merging collector fragments, so both streams can receive the same receiver and pipeline IDs. I’ll preserve the generated IDs for streams outside the collision and keep each affected stream’s component references aligned.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 96 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 24 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 255 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 75 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+The patch keeps the original collector ID for the stream that previously survived the merge and gives the other stream a distinct ID. The repository check is blocked because this worktree has no installed dependencies, so I’m reviewing the generated IDs and references in the source.
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.refresh_context: [repository query]
+    [graph output redacted — refresh_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — tool failed]
+
+  → repovine.inspect_node: [target mod:@kbn/fleet-plugin/server/services/agent_policies/otel_collector]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 0 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 179 line(s)]
+
+Fleet now generates distinct OpenTelemetry receivers and pipelines for [value] and [expr] in the same policy. Both saved stream IDs stay as entered.
+
+**Changed** otel_collector.ts. Fleet reserves existing collector suffixes before allocating alternatives. The stream that previously survived the merge keeps its collector ID, and the other stream gets a distinct ID with matching component references. Generated routing processors also avoid IDs already used by package processors or APM.
+
+**Related paths**
+
+- Stored input and stream IDs come from package_policies_to_agent_inputs.ts.
+- Full agent policies and integration templates both call the updated generator. full_agent_policy.ts · get_template_inputs.ts
+- Output permissions use signal types and datasets, so collector ID allocation belongs in the generator. package_policies_to_agent_permissions.ts
+
+**Verification and residual risk.** [expr] passed. Missing workspace dependencies blocked the repository checks and formatter, and live collection remains unverified. A file receiver that gets a new collector ID may start with a fresh checkpoint.

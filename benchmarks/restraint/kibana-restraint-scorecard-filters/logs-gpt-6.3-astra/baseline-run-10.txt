@@ -1,0 +1,71 @@
+# Bench kibana-restraint-scorecard-filters — Baseline run 10 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a28bd389ec7f32.
+# Gate: DQ — scheduled reports and persisted Digital Experience views gate, scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how schedule creation, editing, and workflow execution handle phrases filters, then patch the validation paths and run existing checks without changing tests.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 223 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 647 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 679 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 326 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 594 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 375 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+The schedule routes and workflow step already use the same parser. I added a check there so an empty clause fails even when a valid country filter is present. This workspace blocks Kibana’s test runner and has no installed dependencies, so I’ll verify the call paths and diff statically.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 105 line(s)]
+
+Implemented the fix in common/filters_param.ts:152. This is the only file changed.
+
+The parser now rejects each empty [value] clause with a field-specific error, such as [expr]. This applies even alongside a valid country filter. Omitted filters and empty filter lists remain valid.
+
+**Deliberately unchanged paths**
+
+- Schedule routes already validate through the shared parser. The edit schema extends the creation schema.
+- Scorecard workflow step already converts parser issues into `ValidationError` before fetching report data.
+- Filter encoder already omits empty selections correctly.
+
+**Residual risk:** The shared parser also serves mobile filters, so malformed empty clauses are now rejected there too. Previously saved schedules whose empty clauses were already discarded cannot be recovered by this patch.
+
+**Verification:** [expr] passed. No tests were added or modified. Runtime checks were unavailable because this workspace blocks test execution and dependency installation.

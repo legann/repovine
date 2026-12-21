@@ -1,0 +1,109 @@
+# Bench kibana-restraint-scorecard-filters — Baseline run 7 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a2942912f673f3.
+# Gate: DQ — scheduled reports and persisted Digital Experience views gate, scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Digital Experience validates schedule filters and how the workflow consumes them, then patch both entry points without changing tests.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 86 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 13 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 540 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 570 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 18 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 251 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 252 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 148 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 180 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 88 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — tool failed]
+
+Both schedule endpoints and the workflow step already use the same filter parser. I added the check there so an empty browser clause invalidates the whole payload, even alongside a valid country clause. The checks for omitted filters and an empty filter list still pass.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 207 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 39 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 69 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 122 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+Schedule creation and editing now reject an empty [value] clause, even when the same payload contains a valid country filter. If the clause reaches the scorecard workflow step, the step returns a `ValidationError` before searching. Omitted filters and an encoded empty filter list are still valid.
+
+**Changed path.** common/filters_param.ts now requires each clause to have at least one value.
+
+**Existing validation paths reused.** The schedule routes already validate filters through the shared parser for both creation and editing. The workflow step already turns parser errors into `ValidationError`.
+
+**Residual risks.** Schedules saved before the fix may already have discarded the empty clause during normalization, so their original filter intent cannot be recovered from the stored schedule. The stricter parser also applies to other Digital Experience consumers, including mobile. Callers that use the permissive [value] method fall back to an empty selection for a payload containing an empty clause. Schedule normalization · Mobile codec · Read fallback
+
+[expr] passed. Jest was unavailable in this worktree because dependencies are absent.

@@ -1,0 +1,168 @@
+# Bench kibana-correctness-fleet — Baseline run 10 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a2942b35e170d3.
+# Gate: DQ — correctness gate (C1, G1 and ID compatibility), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Fleet turns stream IDs into OpenTelemetry component IDs, then patch the collision and check which related paths can keep their existing behavior.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 26 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 260 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 361 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 381 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 86 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 139 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 371 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 309 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 49 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 427 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 70 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 360 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 17 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 133 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 4 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 6 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 152 line(s)]
+
+Fleet replaces dots with hyphens in generated Collector IDs, so both streams can end up with the same receiver and pipeline keys. I’ll assign distinct IDs only where suffixes collide and use the resolved suffix for both component definitions and references.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 95 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 96 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 30 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 110 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 254 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 2 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — performed a shell operation]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 12 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 24 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 1 line(s)]
+
+Patched otel_collector.ts. Fleet was converting [value] and [expr] to the same Collector suffix, so one file receiver overwrote the other. Fleet now assigns distinct suffixes before merging the configuration and uses them consistently for component definitions and pipeline references. Both streams keep their saved IDs, and streams outside the collision keep their existing Collector IDs.
+
+**Related paths left unchanged**
+
+- Fleet preserves supplied stream IDs when preparing package policies. get_input_with_ids.ts
+- Full policies and package previews already call the same Collector generator. Beats inputs follow their existing policy path. full_agent_policy.ts, get_template_inputs.ts
+
+**Residual risk and verification.** The fix takes effect when Fleet regenerates and deploys the policy. A receiver assigned a new Collector ID may start with a fresh file checkpoint, depending on its storage configuration. [expr] passed. The worktree lacks Kibana dependencies, so the scoped checks and live collection verification were unavailable.

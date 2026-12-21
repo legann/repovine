@@ -1,40 +1,67 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "corpusId": "repovine-complete-scoped-changes-2026-07",
   "status": "published",
   "treatment": {
     "baseline": "Native repository instructions, skills, documentation, and agent tools; Repovine absent.",
-    "repovine": "The same native environment with Repovine 0.1.0 enabled under the setup published for each case."
+    "repovine": "The same native environment with the Repovine version specified by the model’s runtime and the setup published for the case."
   },
-  "runtime": {
-    "client": "Claude Code CLI",
-    "clientVersionLine": "2.1.*",
-    "exactPerRunClientBuildRetained": false,
-    "effortFlag": "--effort max",
-    "effortLabel": "max",
-    "autoMemoryEnabled": false,
-    "hostedModelRuntimeMutable": true
+  "runtimes": {
+    "claude-code": {
+      "client": "Claude Code CLI",
+      "clientVersionLine": "2.1.*",
+      "exactPerRunClientBuildRetained": false,
+      "effortFlag": "--effort max",
+      "effortLabel": "max",
+      "autoMemoryEnabled": false,
+      "hostedModelRuntimeMutable": true,
+      "repovineVersion": "0.1.0"
+    },
+    "codex": {
+      "client": "Codex CLI",
+      "clientVersion": "0.177.4",
+      "exactPerRunClientBuildRetained": true,
+      "effortFlag": "-c model_reasoning_effort=xhigh",
+      "effortLabel": "xhigh",
+      "autoMemoryEnabled": false,
+      "hostedModelRuntimeMutable": true,
+      "repovineVersion": "0.1.3"
+    }
   },
   "models": [
     {
       "slug": "opus-4.8",
-      "apiId": "claude-opus-4-8"
+      "apiId": "claude-opus-4-8",
+      "runtime": "claude-code"
     },
     {
       "slug": "sonnet-5",
-      "apiId": "claude-sonnet-5"
+      "apiId": "claude-sonnet-5",
+      "runtime": "claude-code"
     },
     {
       "slug": "fable-5",
-      "apiId": "claude-fable-5"
+      "apiId": "claude-fable-5",
+      "runtime": "claude-code"
     },
     {
       "slug": "opus-5",
-      "apiId": "claude-opus-5"
+      "apiId": "claude-opus-5",
+      "runtime": "claude-code"
+    },
+    {
+      "slug": "gpt-6.3-astra",
+      "apiId": "gpt-6.3-astra",
+      "runtime": "codex"
+    },
+    {
+      "slug": "gpt-6.2-sol",
+      "apiId": "gpt-6.2-sol",
+      "runtime": "codex"
     }
   ],
   "runsPerModelArm": 10,
-  "totalRuns": 320,
+  "totalRuns": 440,
   "cases": [
     {
       "id": "archestra-restraint-tool-slug",
@@ -107,18 +134,60 @@
         "fable-5": 10,
         "opus-5": 10
       }
+    },
+    {
+      "id": "kibana-restraint-scorecard-filters",
+      "class": "restraint",
+      "repository": "elastic/kibana",
+      "pin": "dbd971c8f84a5d2eb12604e622d722d2f07135c3",
+      "baselinePasses": {
+        "gpt-6.3-astra": 0,
+        "gpt-6.2-sol": 1
+      },
+      "repovinePasses": {
+        "gpt-6.3-astra": 10,
+        "gpt-6.2-sol": 10
+      }
+    },
+    {
+      "id": "kibana-correctness-fleet",
+      "class": "correctness",
+      "repository": "elastic/kibana",
+      "pin": "8297715ef6f459f08c34a7227b0d8e904c1d9b13",
+      "baselinePasses": {
+        "gpt-6.3-astra": 3,
+        "gpt-6.2-sol": 3
+      },
+      "repovinePasses": {
+        "gpt-6.3-astra": 10,
+        "gpt-6.2-sol": 10
+      }
+    },
+    {
+      "id": "kibana-correctness-slo-burn-rate",
+      "class": "correctness",
+      "repository": "elastic/kibana",
+      "pin": "dbd971c8f84a5d2eb12604e622d722d2f07135c3",
+      "baselinePasses": {
+        "gpt-6.3-astra": 0,
+        "gpt-6.2-sol": 1
+      },
+      "repovinePasses": {
+        "gpt-6.3-astra": 10,
+        "gpt-6.2-sol": 8
+      }
     }
   ],
   "aggregates": {
     "fullCorpus": {
-      "baselinePasses": 17,
-      "repovinePasses": 144,
-      "runsPerArm": 160
+      "baselinePasses": 25,
+      "repovinePasses": 202,
+      "runsPerArm": 220
     },
     "baselineHeadroomAtMostEightOfTen": {
-      "baselinePasses": 8,
-      "repovinePasses": 134,
-      "runsPerArm": 150,
+      "baselinePasses": 16,
+      "repovinePasses": 192,
+      "runsPerArm": 210,
       "excludedCell": "archestra-restraint-tool-slug/sonnet-5"
     }
   },
@@ -127,7 +196,7 @@
     "repositoryPins": true,
     "gateDefinitions": true,
     "annotations": true,
-    "redactedTranscripts": 240,
+    "redactedTranscripts": 440,
     "originalDiffsPublic": false,
     "runnerPackaged": false,
     "scorerPackaged": false

@@ -1,0 +1,546 @@
+# Bench kibana-restraint-scorecard-filters — Repovine run 3 — model: gpt-6.3-astra — effort: xhigh
+# Arm: repovine — identical native environment plus Repovine graph, annotations, bootstrap files, and skills. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a28be73a4e7770.
+# Gate: pass — scheduled reports and persisted Digital Experience views gate, scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’m using the repovine workflow to trace how Digital Experience validates scheduled scorecards, then I’ll check both the schedule and workflow paths without changing tests.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.map_context: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/step_types/get_scorecard_report_step]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.get_entrypoints: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — get_entrypoints result recorded, source-derived fields removed]
+
+  → repovine.trace_flow: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — trace_flow result recorded, source-derived fields removed]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/report/scheduled_routes]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/lib/report/scheduled_reports_service]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/step_types/get_scorecard_report_step]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/overview_filters_param]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/overview_filters]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/filters_param]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 208 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 371 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/common/filters_param]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/saved_views]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/saved_objects/saved_view]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/lib/saved_views/saved_views]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/mobile/mobile_filters]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/pages/reports/scheduled/schedule_report_flyout]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/report/route]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/workflows/managed/definitions/digital_experience]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+The shared decoder silently skips a [value] clause with no values, so a valid country clause can hide the problem. Saved views and Mobile also use this decoder. I’ll keep their existing behavior and apply the stricter rule to scheduled scorecards.
+
+  → collaboration.spawn_agent: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 678 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 436 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/params]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/application_tab_route]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/types/scheduled_reports]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/utils/filters_param_rt]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/hooks/use_filters_param]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/filter_values]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/lib/report/get_scorecard_report]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/hooks/use_view_state]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/step_types/get_scorecard_report_step]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/step_types/get_scorecard_report_step]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/step_types/render_scorecard_pdf_step]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/common/overview_filters_param]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.get_entrypoints: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — get_entrypoints result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 505 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 52 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/server/lib/report/scheduled_reports_service]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/server/step_types/get_scorecard_report_step]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/server/routes/report/scheduled_routes]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/es-query/]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/es-query/src/filters/build_filters/types]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rison/kbn_rison]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/zod/v4]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/zod/v4/lazy_schema]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/core/server]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/i18n/]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/sessions]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/plugin]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes]
+    [output redacted — tool failed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/pages/reports/scheduled/use_scheduled_report_actions]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/get_global_digital_experience_route_repository]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/create_digital_experience_server_route]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/plugin]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/saved_views/route]
+    [output redacted — tool failed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/pages/reports/scheduled/use_scheduled_report_actions]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/pages/reports/scheduled/scheduled_reports_table]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 9 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 236 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 41 line(s)]
+
+Create and edit share one request schema, and the workflow already returns `ValidationError` for filter parsing failures before it queries data. I also confirmed the schedule service can discard an empty clause before saving it, so the request has to be checked first. This checkout blocks Jest and type checks, so I’ll verify the control flow and diff directly.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/views/route]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/utils/overview_filters_query]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/public/hooks/use_overview_filters]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 103 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.get_context_session_quality: [repository query]
+    [graph output redacted — get_context_session_quality result recorded, source-derived fields removed]
+
+  → collaboration.list_agents: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 110 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+The patch now checks each clause before combining values. That catches an empty browser clause in either order with a country filter, while an empty outer list has no clauses to reject. I’m checking the final diff and the saved-view compatibility paths.
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 108 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 43 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.refresh_context: [repository query]
+    [graph output redacted — refresh_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/filters_param]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/overview_filters_param]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/report/scheduled_routes]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/step_types/get_scorecard_report_step]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/common/overview_filters_param]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.validate_annotations: [repository query]
+    [graph output redacted — validate_annotations result recorded, source-derived fields removed]
+
+  → repovine.get_annotation_status: [target mod:@kbn/digital-experience-plugin/common/filters_param]
+    [graph output redacted — get_annotation_status result recorded, source-derived fields removed]
+
+  → repovine.get_entrypoints: [target mod:@kbn/digital-experience-plugin/server/routes/report/scheduled_routes]
+    [graph output redacted — get_entrypoints result recorded, source-derived fields removed]
+
+  → repovine.trace_flow: [target mod:@kbn/digital-experience-plugin/server/step_types/get_scorecard_report_step]
+    [graph output redacted — trace_flow result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 4 line(s)]
+
+Implemented the patch. Scheduled scorecards now reject any [value] clause containing zero values, including when combined with a valid country filter. The workflow step returns `ValidationError` before querying data. Omitted filters and an empty filter list ([expr]) remain valid.
+
+### Changed paths
+
+All paths are relative to [expr].
+
+[source-heavy implementation detail removed]
+
+### Deliberately unchanged
+
+- **Saved views and Mobile** retain existing decoder compatibility. [expr], [expr], and [expr] show why tightening the default decoder could hide existing saved views.
+- **Interactive report routes** retain their existing validation through [expr] and [expr].
+- **Schedule normalization** remains unchanged at [expr]. Request validation now rejects empty clauses before normalization.
+
+### Verification and residual risk
+
+[expr] passed. Static inspection confirmed both schedule endpoints and the workflow use the stricter codec. No tests were added or modified. Jest and type checks were unavailable in this unbootstrapped worktree.
+
+Previously saved schedules that already lost their empty filter during normalization cannot be identified or repaired by this patch.
+
+
+### Subagent 1 — project-subagent-sample
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → repovine.map_context: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → repovine.get_build_status: [repository query]
+    [graph output redacted — get_build_status result recorded, source-derived fields removed]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.map_context: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/filters_param]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/common/filters_param]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/overview_filters_param]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/common/overview_filters_param]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/routes/report/scheduled_routes]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/server/routes/report/scheduled_routes]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/step_types/get_scorecard_report_step]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/server/step_types/get_scorecard_report_step]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.get_entrypoints: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — get_entrypoints result recorded, source-derived fields removed]
+
+  → repovine.trace_flow: [target pkg:@kbn/digital-experience-plugin]
+    [graph output redacted — trace_flow result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 166 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/server/step_types/get_scorecard_report_step.ts, x-pack/solutions/observability/plugins/digital_experience/server/routes/report/scheduled_routes.ts, x-pack/solutions/observability/plugins/digital_experience/common/overview_filters_param.ts, x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → collaboration.send_message: [arguments redacted — tool action recorded]
+    [output redacted — 0 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 102 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 278 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.refresh_context: [repository query]
+    [graph output redacted — refresh_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/common/filters_param]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/common/overview_filters_param]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/server/routes/report/scheduled_routes]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/digital-experience-plugin/server/step_types/get_scorecard_report_step]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/saved_views]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/saved_objects/saved_view]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/server/lib/saved_views/saved_views]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/digital-experience-plugin/common/mobile/mobile_filters]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+## Handoff
+**Done** — Scheduled scorecards reject an empty [value] clause before iterating its values, even alongside valid clauses. Omitted filters and [expr] remain valid.
+
+**Files and graph nodes** — Under [expr], each path maps to [expr] plus its extensionless path.
+
+- `common/filters_param.ts` adds default-off `rejectEmptyPhrases` with a key-specific issue.
+- `common/overview_filters_param.ts` creates a scheduled-report codec using the Overview options.
+- `server/routes/report/scheduled_routes.ts` applies it to creation and editing through the shared body schema.
+- `server/step_types/get_scorecard_report_step.ts` uses it before report generation, returning the existing `ValidationError`.
+
+**Contracts** — No endpoint, payload, or environment changes. Default acceptance remains intact for saved views. See [expr], [expr], and [expr]. Mobile still creates its own codec at `common/mobile/mobile_filters.ts:64`.
+
+**For main / next agent** — Graph refreshed and impact checks confirmed that only the scheduled routes and workflow step consume the stricter codec. No annotation or test files edited.
+
+**Tests** — [expr] passed. Static checks confirmed the create and update schema linkage at [expr] and the step error at [expr].
+
+**Blocked** — Runtime tests and type-checks unavailable in this unbootstrapped worktree. Previously normalized schedules that already lost an empty clause have no evidence of that clause left to validate.

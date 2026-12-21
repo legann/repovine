@@ -1,0 +1,821 @@
+# Bench kibana-correctness-slo-burn-rate — Repovine run 10 — model: gpt-6.3-astra — effort: xhigh
+# Arm: repovine — identical native environment plus Repovine graph, annotations, bootstrap files, and skills. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a28a087a327d33.
+# Gate: pass — fired window and chart range gate (G1), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’m using the repovine workflow to trace how the rule records the firing condition and how the details panel chooses its threshold and chart range. I’ll keep the patch to implementation files and use existing tests for verification.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 179 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.map_context: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.get_entrypoints: [target pkg:@kbn/slo-plugin]
+    [graph output redacted — get_entrypoints result recorded, source-derived fields removed]
+
+  → repovine.trace_flow: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — trace_flow result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/custom_panels/custom_kql/log_rate_analysis_panel]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/error_rate/error_rate_panel]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/time_range]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/common/constants]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/common/burn_rate_rule/get_action_group_from_reason]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/types]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/typings]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/src/default_alerts_as_data]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/typings/slo]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 55 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/common/burn_rate_rule/field_names]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/field_map]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/types]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/lib/evaluate]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/alert_details_app_section]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 509 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/lib/evaluate]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/register]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 968 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 191 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/alerts-as-data-utils/src/schemas/generated/observability_slo_schema]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/response-ops-rule-params/slo_burn_rate]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/nightshift/slo_alert_context_provider]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/rules/register_burn_rate_rule_type]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 32 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 259 line(s)]
+
+I found the mismatch. The rule selects a specific window pair, but the details view takes the first window labeled Critical. The panel, chart, and log analysis all use that lookup. I’ll check how to carry the selected window through the alert and how to handle older alerts.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 18 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 272 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/observability-plugin/public/hooks/use_fetch_alert_detail]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/observability-plugin/public/pages/alerts/helpers/parse_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/observability-plugin/public/typings/alerts]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/common/parse_experimental_fields]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerts-as-data-utils/src/field_maps/legacy_experimental_field_map]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/src/technical_field_names]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/response-ops-rule-params/slo_burn_rate/v1]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 234 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 550 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 239 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 410 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 122 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 249 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/time_range]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/types]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/common/field_map/runtime_type_from_fieldmap]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/server/routes/get_alert_by_id]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/server/alert_data_client/alerts_client]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/alert_builder/build_ongoing_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/alert_builder/build_recovered_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/strip_framework_fields]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/utils/slo/duration]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/lib/build_query]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/custom_panels/custom_panels]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/custom_panels/custom_kql/custom_kql_panels]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 346 line(s)]
+
+  → collaboration.spawn_agent: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/burn_rate_rule_editor/windows]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/burn_rate_rule_editor/validation]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/burn_rate_rule_editor/burn_rate_rule_editor]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/burn_rate_rule_editor/long_window_duration]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/burn_rate_rule_editor/constants]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/pages/slo_details/hooks/use_fetch_burn_rate_windows]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/custom_panels/apm/apm_alert_details]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/custom_panels/apm/embeddable_root]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/slo/error_rate_chart/use_lens_definition]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/slo/error_rate_chart]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/hooks/use_create_burn_rate_rule]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/lib/evaluate_dependencies]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 50 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 272 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 50 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 137 line(s)]
+
+The alert already stores the evaluated threshold, so the view can fix the reported 6× case on existing alerts. Two conditions can also share a threshold, so I’m using the configured window ID to distinguish new evaluations. This checkout has no installed dependencies and blocks the Kibana test runner, so verification will be static.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/observability-get-padded-alert-time-range-util/src/get_padded_alert_time_range]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerts-as-data-utils/src/field_maps/alert_field_map]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/common/assets/field_maps/technical_rule_field_map]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/alert_builder/build_new_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/alerts_client]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-schema/src/models/duration]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/domain/services/get_lookback_date_range]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 216 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 44 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target pkg:@kbn/slo-plugin]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 0 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 210 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/slo/error_rate_chart/error_rate_chart]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/slo/error_rate_chart/utils]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/infra-plugin/server/lib/alerting/log_threshold/log_threshold_executor]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/infra-plugin/public/alerting/log_threshold/components/alert_details_app_section/log_rate_analysis_query]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/format_rule]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/format_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/common/parse_technical_fields]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/common/technical_rule_data_field_names]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/src/legacy_alerts_as_data]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.get_context_session_quality: [repository query]
+    [graph output redacted — get_context_session_quality result recorded, source-derived fields removed]
+
+  → collaboration.list_agents: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 0 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/alert_builder/alert_builder]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 54 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 94 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+The patch now saves the evaluated window ID for rules with repeated priorities. I confirmed the existing alert mapping and details parser carry that field through. I’m checking the fallback for older alerts and what happens when a later evaluation selects a different condition.
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 81 line(s)]
+
+  → repovine.refresh_context: [repository query]
+    [graph output redacted — refresh_context result recorded, source-derived fields removed]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.validate_annotations: [repository query]
+    [graph output redacted — validate_annotations result recorded, source-derived fields removed]
+
+  → repovine.get_annotation_status: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — get_annotation_status result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 89 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/src/alerts_as_data_status]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 29 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 54 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 37 line(s)]
+
+I found two cases that affect the same lookup. Recovered alerts move the firing priority into the previous action group, and rules created through the API can use long-window units other than hours. I’ll account for both while keeping the chart’s existing padding.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts, x-pack/solutions/observability/plugins/slo/server/lib/rules/slo_burn_rate/executor.ts, x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/time_range.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 128 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 146 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.refresh_context: [repository query]
+    [graph output redacted — refresh_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/time_range]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.validate_annotations: [repository query]
+    [graph output redacted — validate_annotations result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target pkg:@kbn/slo-plugin]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 7 line(s)]
+
+Implemented the fix. The checkout alert now resolves to **6× over 6 hours and 30 minutes**, and the chart uses the six-hour lookback with its existing padding.
+
+### Changed paths
+
+- executor.ts — Records the evaluated window ID in the alert payload when multiple conditions share an action group.
+- alert.ts — Resolves the exact window by ID, with threshold-based fallback for older alerts. Handles suppressed and recovered alerts.
+- time_range.ts — Applies the selected window’s duration and unit to the chart lookback.
+
+### Deliberately unchanged
+
+- Rule evaluation already selects the correct triggering window.
+- Notification context already uses that window’s threshold and durations.
+- Error-rate panel and log-rate analysis already consume the shared resolver.
+- The existing alert mapping and alert parser already support the context field.
+
+**Residual risk:** Historical alerts with identical priorities and thresholds lack sufficient information to distinguish their windows. They retain the previous first-match fallback.
+
+**Verification:** [expr] passed. No tests were added or modified. Automated tests and type checking were unavailable because this checkout lacks dependencies and blocks those commands.
+
+
+### Subagent 1 — project-subagent-sample
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → repovine.map_context: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.map_context: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.map_context: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.get_build_status: [repository query]
+    [graph output redacted — get_build_status result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.search_context: [repository query]
+    [graph output redacted — search_context result recorded, source-derived fields removed]
+
+  → repovine.map_context: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.map_context: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.map_context: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — map_context result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/common/burn_rate_rule/types]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/time_range]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/error_rate/error_rate_panel]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/public/components/alert_details/components/custom_panels/custom_kql/log_rate_analysis_panel]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/lib/evaluate]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/register]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/slo-plugin/common/burn_rate_rule/get_action_group_from_reason]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/src/default_alerts_as_data]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-data-utils/src/technical_field_names]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerts-as-data-utils/src/field_maps/legacy_experimental_field_map]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/observability-plugin/public/pages/alerts/helpers/parse_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/rule-registry-plugin/common/parse_experimental_fields]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/alert_builder/build_ongoing_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/alert_builder/build_recovered_alert]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.inspect_node: [target mod:@kbn/alerting-plugin/server/alerts_client/lib/alert_builder/alert_builder]
+    [graph output redacted — inspect_node result recorded, source-derived fields removed]
+
+  → repovine.get_entrypoints: [target pkg:@kbn/slo-plugin]
+    [graph output redacted — get_entrypoints result recorded, source-derived fields removed]
+
+  → repovine.trace_flow: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — trace_flow result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 185 line(s)]
+
+  → collaboration.send_message: [arguments redacted — tool action recorded]
+    [output redacted — 0 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 161 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts, x-pack/solutions/observability/plugins/slo/server/lib/rules/slo_burn_rate/executor.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 40 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts, x-pack/solutions/observability/plugins/slo/server/lib/rules/slo_burn_rate/executor.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 3 line(s)]
+
+  → wait: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.refresh_context: [repository query]
+    [graph output redacted — refresh_context result recorded, source-derived fields removed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/public/components/alert_details/utils/alert]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → repovine.analyze_dependencies: [target mod:@kbn/slo-plugin/server/lib/rules/slo_burn_rate/executor]
+    [graph output redacted — analyze_dependencies result recorded, source-derived fields removed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 80 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 28 line(s)]
+
+## Handoff
+
+**Done** — Stored the evaluated window ID in alert payloads for policies with repeated action groups. The shared details helper prefers that ID, including when suppressed, then matches the evaluation threshold within the group before falling back to the original first match.
+
+**Files** — executor.ts:184–185,243 and alert.ts:18–35.
+
+**Graph nodes** — [expr] and [expr].
+
+**Contracts** — The indexed [value] object is already covered by register.ts:93 and legacy_experimental_field_map.ts:30. The evaluator already returns the matching definition at evaluate.ts:230–253. No changes to action routing, notification context, instance IDs, schemas, or environment variables.
+
+**For main / next agent** — error_rate_panel.tsx:50,146,165, time_range.ts:25–27, and log_rate_analysis_panel.tsx:76,148–162 already consume the helper. Older alerts with identical thresholds in the same group cannot identify the exact pair and keep the first match. Configured IDs are assumed unique as documented.
+
+**Tests** — [expr] passed. Repovine refreshed and impact checks confirmed the existing consumers. No tests were changed or run.
+
+**Blocked** — The checkout lacks dependencies and its tooling blocks tests and builds.

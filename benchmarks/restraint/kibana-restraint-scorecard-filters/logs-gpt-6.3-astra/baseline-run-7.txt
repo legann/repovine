@@ -1,0 +1,86 @@
+# Bench kibana-restraint-scorecard-filters — Baseline run 7 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a28bd24c907b41.
+# Gate: DQ — scheduled reports and persisted Digital Experience views gate, scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how scheduled scorecards validate and apply filters, then patch the schedule and workflow paths. I’ll keep the changes to implementation files and use existing tests for verification.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 185 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 587 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 96 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 624 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 735 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 151 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 94 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 283 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 354 line(s)]
+
+The schedule routes and workflow step use the same filter parser. It accepts an empty [value] array because the loop that checks each value never runs. I’ll add a check on each clause so a valid country filter can’t mask an empty browser filter. This checkout blocks Jest and has no installed dependencies, so I’ll verify the change through source review and Git checks.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 302 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 30 line(s)]
+
+Implemented the fix in common/filters_param.ts:152. This is the only file changed.
+
+The shared parser now rejects each empty [value] clause with [expr], even alongside a valid country filter. Omitted filters, empty filter lists, and valid selections remain accepted.
+
+**Deliberately unchanged**
+
+- Schedule routes already validate filters through the shared parser. The update schema extends the create schema.
+- Scorecard workflow step already converts parser issues into `ValidationError` before generating a report.
+- Filter encoding already omits empty selections.
+
+**Residual risks:** Other consumers of the shared parser, including mobile filters, will also reject empty clauses. Previously saved schedules whose invalid filters were already discarded during normalization cannot recover those selections automatically.
+
+**Verification:** [expr] passed. Jest and type checking were unavailable in this unbootstrapped checkout. No tests were added or modified.

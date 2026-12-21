@@ -1,0 +1,175 @@
+# Bench kibana-correctness-fleet — Baseline run 6 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a29429772c7e72.
+# Gate: pass — correctness gate (C1, G1 and ID compatibility), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Fleet turns stream IDs into OpenTelemetry configuration keys, then patch the collision and check the affected paths without changing tests.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 97 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 26 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 2 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 925 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 53 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 246 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 9 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 175 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 305 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 123 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 370 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 271 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 208 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 5 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 70 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 11 line(s)]
+
+Fleet replaces dots with hyphens before merging Collector config, so the two streams get the same receiver and pipeline keys. I’ll allocate distinct keys only when suffixes collide and keep the existing key for the stream that currently wins the merge.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 33 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 101 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 93 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 261 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 23 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 171 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 115 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 109 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — performed a shell operation]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — performed a shell operation]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 59 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 99 line(s)]
+
+Fleet now generates separate OpenTelemetry receivers and pipelines for [value] and [expr] in the same agent policy. Both streams keep their stored IDs. The stream that previously won the merge keeps its Collector ID, and the other gets an available numeric suffix.
+
+The only changed file is otel_collector.ts. It reserves existing names before allocating suffixes and uses each assigned suffix consistently across components and pipeline references.
+
+- Package policy ID handling already preserves supplied stream IDs. get_input_with_ids.ts
+- Full policy generation and integration previews already call the shared Collector generator, so both pick up the fix. full_agent_policy.ts, get_template_inputs.ts
+- Dataset routing and Elasticsearch asset naming use separate logic. get_effective_otel_stream_dataset.ts, datastream_es_name.ts
+
+Isolated checks confirmed both file paths survive in the generated config and noncolliding IDs stay stable. No tests were changed. Reordering colliding streams can change their generated Collector IDs. Full Kibana checks and live collection remain unverified because the worktree lacks bootstrapped dependencies.

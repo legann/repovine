@@ -16,7 +16,7 @@ Together, these layers support **intent-driven, context-compiled, contract-verif
 
 **Checkout-local by design.** The live graph and indexes are built from each checkout's working tree and run in memory. Configuration and authored knowledge travel through Git. No database is required.
 
-**Benchmarks.** Across correctness and restraint tasks drawn from public software repositories, **90% of Repovine runs** passed their case-specific diff gate, compared with **10.6% of baseline runs**. [Explore the results](https://github.com/legann/repovine/blob/main/benchmarks/README.md).
+**Benchmarks.** Across **440 runs** on **7 correctness and restraint cases** from public repositories, **202/220 Repovine runs (91.8%)** passed their case-specific gate, compared with **25/220 baseline runs (11.4%)**. [Explore the results](https://github.com/legann/repovine/blob/main/benchmarks/README.md) (updated 20/12/26).
 
 ## Quick start
 

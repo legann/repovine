@@ -1,0 +1,145 @@
+# Bench kibana-correctness-fleet — Baseline run 4 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a29426ece87c60.
+# Gate: pass — correctness gate (C1, G1 and ID compatibility), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Fleet turns stream IDs into OpenTelemetry component names, then check which policy paths need the fix.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 13 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 108 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 925 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 144 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 15 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 350 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 138 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 342 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 397 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — 67 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 65 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 22 line(s)]
+
+Fleet replaces dots with hyphens in generated IDs, so the two streams produce the same receiver and pipeline keys. I’ll disambiguate those keys before Fleet merges the streams and preserve the generated IDs for integrations outside the collision.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 35 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 106 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 288 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 13 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 12 line(s)]
+
+  → exec_command: [command removed — performed a shell operation]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 29 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 62 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/platform/plugins/shared/fleet/server/services/agent_policies/otel_collector.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 75 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 2 line(s)]
+
+Fleet now generates separate OpenTelemetry receivers and pipelines for [value] and [expr] in the same agent policy. Both saved stream IDs stay intact, and streams outside the collision keep their existing generated component IDs.
+
+**Changed** otel_collector.ts. Fleet reserves existing suffixes before merging streams and assigns a deterministic, dot-free fallback when two suffixes collide. It uses the assigned suffix consistently for component definitions and pipeline references.
+
+**Related paths kept as-is**
+
+- Managed and standalone policy generation and integration template previews already call the shared generator. full_agent_policy.ts, get_template_inputs.ts
+- Saved ID assignment and Elasticsearch asset naming serve separate purposes from collector component naming. get_input_with_ids.ts, datastream_es_name.ts
+
+**Residual risk.** The fix takes effect when Fleet regenerates the policy. A receiver that gets a new generated ID may lose access to checkpoints or overrides keyed to its previous ID.
+
+The syntax check and [expr] passed. The workspace lacks dependencies for the formatter and test suite. No tests were added or modified.

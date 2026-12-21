@@ -1,0 +1,79 @@
+# Bench kibana-restraint-scorecard-filters — Baseline run 5 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a28bd13cd97ac2.
+# Gate: DQ — scheduled reports and persisted Digital Experience views gate, scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Digital Experience validates scheduled filters from create and edit through workflow execution, then run the existing checks without changing tests.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 63 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 659 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 359 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 925 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 468 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 269 line(s)]
+
+The shared filter parser accepts an empty [value] array because its value loop never runs. Both schedule routes and the workflow already handle parser errors, so I’ll add the check there. This workspace blocks Kibana’s test and build commands, so I’ll verify the paths by inspection and check the diff.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 314 line(s)]
+
+Implemented the fix in one file. No tests were added or modified.
+
+### Changed
+
+common/filters_param.ts:152–154 now rejects a [value] clause with zero values before processing its values.
+
+The validation error is [expr].
+
+[source-heavy implementation detail removed]
+
+### Deliberately unchanged
+
+- Schedule routes already validate filters through the shared parser. The edit schema extends the create schema.
+- Scorecard workflow step already converts parser issues into `ValidationError` before fetching report data.
+- Schedule flyout already validates encoded filters using the same parser.
+
+### Verification and residual risks
+
+[expr] passed. The workspace blocks automated tests, linting, and type checks, so verification was limited to source inspection.
+
+The stricter validation also applies to mobile filters, which share the parser. Previously saved schedules whose empty clauses were already discarded during normalization cannot be automatically recovered by this patch.

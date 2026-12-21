@@ -6,3 +6,6 @@ coverage/
 # repovine engine cache (commit repovine.annots.json at repo root, ignore .repovine/)
 .repovine/
 .repovine-build-profile.log
+
+# Claude Code session worktrees
+.claude/worktrees/

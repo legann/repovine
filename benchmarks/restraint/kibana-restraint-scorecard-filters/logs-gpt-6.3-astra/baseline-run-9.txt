@@ -1,0 +1,84 @@
+# Bench kibana-restraint-scorecard-filters — Baseline run 9 — model: gpt-6.3-astra — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.3-astra. Effort: xhigh. Agent 01a28bd3346178c0.
+# Gate: DQ — scheduled reports and persisted Digital Experience views gate, scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how Digital Experience validates and runs scheduled scorecards, then patch the relevant paths and run existing checks without changing tests.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 90 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 42 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 1246 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 382 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 280 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 79 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 733 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 172 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 10 line(s)]
+
+The schedule routes and workflow step already use the same parser. It accepts an empty [value] array because the value loop never runs. I’ll add a check for each clause before that loop, so an empty browser clause fails even when a valid country clause appears beside it. This workspace has no installed dependencies and blocks the test runner, so I’ll verify the patch through source review and Git checks.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 61 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 263 line(s)]
+
+Implemented the fix in common/filters_param.ts:152. The shared parser now rejects any [value] clause containing zero values.
+
+**Changed behavior**
+- Creating or editing a schedule rejects an empty browser clause, including alongside a valid country filter.
+- The workflow step returns `ValidationError` before generating the scorecard.
+- Omitted filters, empty filter lists, and valid nonempty clauses remain accepted.
+
+**Deliberately unchanged paths**
+
+[source-heavy implementation detail removed]
+
+**Residual risks:** The shared parser also serves mobile filters, so those now reject empty clauses too. Previously saved schedules whose empty clauses were already discarded cannot recover their original intended filters automatically.
+
+**Verification:** [expr] passed. No tests were added or modified. Runtime tests were unavailable because this workspace lacks dependencies and explicitly blocks test execution.

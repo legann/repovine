@@ -1,0 +1,193 @@
+# Bench kibana-correctness-slo-burn-rate — Baseline run 10 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a2942c3c4776f1.
+# Gate: DQ — fired window and chart range gate (G1), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how the burn rate rule records the firing condition and how the details panel chooses its threshold and chart range.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 63 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 100 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 2 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 51 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 40 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 3 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 136 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 666 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 50 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 248 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 411 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 54 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 259 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 13 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 93 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 27 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 137 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 75 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 274 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 323 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 142 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 178 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 98 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 174 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 279 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+The alert already stores the evaluated threshold. The details view picks the first window with the same severity, so I’ll use the stored threshold to match the condition and drive the chart lookback.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 7 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 42 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 158 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 48 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/time_range.ts, x-pack/solutions/observability/plugins/slo/public/components/alert_details/components/error_rate/error_rate_panel.tsx, x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 108 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 158 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 7 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/observability/public/pages/alerts/helpers/parse_alert.ts, x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/time_range.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 95 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 5 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 9 line(s)]
+
+[source-heavy implementation detail removed]
+
+**Changed paths**
+
+- alert.ts matches the firing action group and recorded threshold. For recovered alerts, it uses the previous action group when available.
+- time_range.ts extends the chart by the matched long window in its configured unit.
+- error_rate_panel.tsx uses the recorded threshold for both the subtitle and chart reference line.
+- parse_alert.ts preserves zero-valued thresholds during alert parsing.
+
+The evaluator already returns the window that breached both conditions. The executor already records its threshold and supplies the durations used by the notification template. The APM and log analysis panels already consume the shared range and window helpers, respectively. Evaluator · Executor · Notification template · APM panels · Log analysis panel
+
+**Residual risk and verification.** Conditions with identical severity and threshold, and older alerts without a stored threshold, still resolve by rule order. If a recorded threshold has no matching window, the chart uses the standard padded range. [expr] passed. The diff contains implementation files only. Kibana runtime checks were unavailable because this checkout lacks bootstrapped dependencies.

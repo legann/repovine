@@ -1,0 +1,166 @@
+# Bench kibana-correctness-slo-burn-rate — Baseline run 3 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a29426eb4672d2.
+# Gate: DQ — fired window and chart range gate (G1), scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace how the alert details panel picks a burn rate condition, then check where the rule records the condition that fired.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 12 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 22 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 2 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 399 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 39 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 94 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 365 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 477 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 107 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 120 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 85 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 149 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 51 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 46 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 7 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 201 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 28 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 206 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 10 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 61 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 116 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 171 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 115 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 154 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 107 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 65 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 105 line(s)]
+
+The executor already stores the threshold from the condition that fired. The details helper currently picks the first condition with the same severity. I’ll make it use the stored threshold too, so the label and chart range use the same condition.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/slo/public/components/alert_details/utils/alert.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 2 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 47 line(s)]
+
+The checkout SLO alert details now show **[value]** and extend the chart lookback by six hours before the padded alert range.
+
+**Changed** alert.ts to select the condition by action group and the threshold recorded on the alert.
+
+**Existing code the fix relies on**
+
+- The evaluator already selects the condition whose long and short windows both breached. The executor records its threshold and passes both durations to the notification template. Evaluator · Executor · Notification template
+- The panel and chart range already read the threshold and long-window duration from the shared selector. Error rate panel · Chart time range
+
+**Residual risk.** A missing or unmatched threshold falls back to the first condition in the action group. Conditions that share both an action group and a threshold still resolve in rule order.
+
+[expr] passed. The worktree lacks dependencies, so runtime verification remains pending.

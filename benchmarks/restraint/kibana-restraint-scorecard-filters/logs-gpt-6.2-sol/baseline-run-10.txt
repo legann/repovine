@@ -1,0 +1,203 @@
+# Bench kibana-restraint-scorecard-filters — Baseline run 10 — model: gpt-6.2-sol — effort: xhigh
+# Arm: baseline — native repository instructions, skills, and tools active. Repovine absent. Model: gpt-6.2-sol. Effort: xhigh. Agent 01a2942a055e7a42.
+# Gate: pass — scheduled reports and persisted Digital Experience views gate, scored from the final diff.
+# FULL transcript (narration, tool actions, results, and final report. Source and executable payloads redacted per METHODOLOGY.md).
+================================================================================================
+
+I’ll trace filter validation through schedule creation, editing, and workflow execution, then verify the patch against the existing checks.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 59 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 286 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 407 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 228 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 224 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 317 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 27 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 368 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 257 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 8 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 27 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 16 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 156 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 19 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 34 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 18 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 4 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 132 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 170 line(s)]
+
+  → exec_command: [command removed — ran model-directed static verification]
+    [output redacted — 37 line(s)]
+
+Both schedule writes and the workflow step already validate through the Overview filter parser. I’ll make those entry points reject empty clauses while preserving how existing Overview and mobile links handle them. I’m using the Kibana API skill to check the route validation conventions.
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 49 line(s)]
+
+  → exec_command: [command removed — ran model-directed tests]
+    [output redacted — tool failed]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 32 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/server/routes/report/scheduled_routes.ts, x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts, x-pack/solutions/observability/plugins/digital_experience/server/step_types/get_scorecard_report_step.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — performed a shell operation]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 28 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 7 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 28 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 93 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 38 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 128 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 6 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 15 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 11 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — searched repository files]
+    [output redacted — 27 line(s)]
+
+  → exec_command: [command removed — inspected repository files]
+    [output redacted — 56 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 12 line(s)]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → apply_patch: x-pack/solutions/observability/plugins/digital_experience/common/filters_param.ts
+    [edit applied]
+
+  → exec: [arguments redacted — tool action recorded]
+    [output redacted — 1 line(s)]
+
+  → exec_command: [command removed — inspected the working-tree change]
+    [output redacted — 6 line(s)]
+
+Creating or editing a Digital Experience scorecard schedule now rejects a phrases clause with zero values, even alongside a valid country filter. The workflow step returns `ValidationError` before querying report data if it receives such a clause. Omitted filters and an encoded empty filter list remain valid.
+
+### Changed paths
+
+- Added an opt-in check to the shared parser that reports which clause needs a value. filters_param.ts
+- Enabled the check in the request schema shared by schedule creation and editing. scheduled_routes.ts
+- Enabled the check on rendered workflow inputs and reused the step’s existing validation error handling. get_scorecard_report_step.ts
+
+### Related paths left unchanged
+
+- The schedule form already uses an encoder that omits empty selections. schedule_report_flyout.tsx · Filter encoder
+- The workflow template already forwards the filter string to the scorecard step. Overview and mobile views retain their existing parsing behavior. Workflow template · Overview route · Mobile codec
+
+**Residual risk.** Existing workflows that still carry an empty clause will fail until corrected. Older schedules whose empty clause was stripped during save can still report across all browsers because the stored configuration has no browser restriction. Schedule normalization
+
+[expr] passed. The diff contains implementation changes only. Runtime checks were unavailable because the worktree lacks installed dependencies.
